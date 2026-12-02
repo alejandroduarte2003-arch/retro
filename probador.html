@@ -39,7 +39,7 @@
 <g id="faceFeatures"><path d="M224 94 Q233 89 240 94 M260 94 Q268 89 276 94" fill="none" stroke="#553b32" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="232" cy="101" rx="3.1" ry="2.4" fill="#292321"/><ellipse cx="268" cy="101" rx="3.1" ry="2.4" fill="#292321"/><circle cx="233" cy="100" r=".8" fill="#fff"/><circle cx="269" cy="100" r=".8" fill="#fff"/><path d="M250 103 Q247 115 245 120 Q250 124 255 120 M235 134 Q250 141 265 134" fill="none" stroke="#985b51" stroke-width="2" stroke-linecap="round"/></g>
 <g id="facePhoto" clip-path="url(#faceClip)" style="display:none"><image id="faceImage" x="205" y="25" width="90" height="132" preserveAspectRatio="xMidYMid slice"/></g>
 <g id="shirtGroup">
-<path d="M204 178 Q183 180 166 199 L145 248 Q157 270 183 274 L195 246 L190 392 Q250 414 310 392 L305 246 L317 274 Q343 270 355 248 L334 199 Q317 180 296 178 L278 168 Q250 190 222 168Z" fill="#171717" stroke="#101010" stroke-width="2"/>
+<path id="shirtBody" d="M204 178 Q183 180 166 199 L145 248 Q157 270 183 274 L195 246 L190 392 Q250 414 310 392 L305 246 L317 274 Q343 270 355 248 L334 199 Q317 180 296 178 L278 168 Q250 190 222 168Z" fill="#171717" stroke="#101010" stroke-width="2"/>
 <path d="M166 201 Q151 223 145 248 Q158 264 180 268 L195 220Z M334 201 Q349 223 355 248 Q342 264 320 268 L305 220Z" fill="#fff" opacity=".09"/>
 <path d="M220 168 Q250 197 280 168 Q273 194 250 198 Q227 194 220 168Z" fill="#080808"/><path d="M224 171 Q250 194 276 171" fill="none" stroke="#777" stroke-opacity=".65" stroke-width="2"/>
 <path d="M195 220 Q190 292 195 388 Q250 406 305 388 Q310 292 305 220Z" fill="url(#shirtShade)"/>
@@ -50,7 +50,7 @@
 <p class="disclaimer">Esta herramienta funciona localmente y no utiliza servicios externos. La complexión se representa de forma aproximada: estatura y peso no determinan por sí solos las medidas corporales. Para una recomendación de talla fiable añadiremos las medidas reales de cada playera (pecho, largo, hombros y manga) cuando estén disponibles.</p></main>
 <script>
 (function(){
-const $=id=>document.getElementById(id),height=$('height'),weight=$('weight'),gender=$('gender'),fit=$('fit'),shirt=$('shirt'),face=$('face'),person=$('person'),body=$('shirtGroup'),avatar=$('avatar');
+const $=id=>document.getElementById(id),height=$('height'),weight=$('weight'),gender=$('gender'),fit=$('fit'),shirt=$('shirt'),face=$('face'),person=$('person'),body=$('shirtBody'),avatar=$('avatar');
 let faceUrl=null,side=false;
 function update(){
  const h=+height.value,w=+weight.value,isF=gender.value==='f',ratio=Math.max(.82,Math.min(1.22,.83+(w-42)/93*.39)),fitScale=fit.value==='oversize'?1.15:fit.value==='fitted'?.91:1;
