@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RETRO</title>
+<title>R-TRO | Estilo con propósito</title>
 <script>document.documentElement.className += ' js';</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -353,10 +353,9 @@ h2.titulo.reco-t{color:var(--morado-osc)}
   <a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
-    <a href="#" data-tienda="retro" target="_blank" rel="noopener">Tienda RETRO <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="#" data-tienda="reco" class="reco" target="_blank" rel="noopener">Reco Variedades <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="tienda.html">Tienda</a>
     <a href="voluntariado.html" class="nav-comunidad">Comunidad Retro<span class="huellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
-    <a href="nosotros.html">Nosotros</a>
+    <a href="probador.html">Probador 3D</a><a href="nosotros.html">Nosotros</a>
   </nav>
 </header>
 
@@ -373,8 +372,8 @@ h2.titulo.reco-t{color:var(--morado-osc)}
       </h1>
       <p class="lead entrada" style="--d:1s">RETRO es una marca de ropa que crece junto a una comunidad que cuida a los seres vivos que más nos necesitan.</p>
       <div class="botones entrada" style="--d:1.2s">
-        <a class="btn negro" href="#" data-tienda="retro" target="_blank" rel="noopener">Visitar tienda RETRO<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn borde" href="voluntariado.html">Conocer la comunidad</a>
+        <a class="btn negro" href="tienda.html">Explorar colección</a>
+        <a class="btn borde" href="probador.html">Probar una playera en 3D</a>
       </div>
     </div>
     <div class="hero-visual" data-parallax="-0.12" aria-hidden="true">
@@ -394,7 +393,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
 <!-- CINTA -->
 <div class="marquee" aria-hidden="true">
   <div class="track" id="track">
-    <span>RETRO</span><span>✦ ROPA</span><span>✦ COMUNIDAD</span><span class="m">✦ RECO VARIEDADES</span><span>✦ VOLUNTARIADO</span><span>✦</span>
+    <span>RETRO</span><span>✦ ROPA</span><span>✦ COMUNIDAD</span><span>✦ VOLUNTARIADO</span><span>✦</span>
   </div>
 </div>
 
@@ -422,28 +421,11 @@ h2.titulo.reco-t{color:var(--morado-osc)}
         <strong>Colección RETRO</strong>
         <p>Ropa para todos los días, con el estilo de siempre.</p>
       </div>
-      <a class="btn negro" href="#" data-tienda="retro" target="_blank" rel="noopener">Comprar ahora<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn negro" href="tienda.html">Explorar colección</a>
     </div>
 
     <div class="carrusel" id="carr-prod"><div class="pista" id="pista-prod"></div></div>
     <p class="hint">Pasa el mouse por los lados para desplazarte.</p>
-  </div>
-</section>
-
-<!-- RECO VARIEDADES -->
-<section class="seccion reco-banda" id="reco">
-  <div class="contenedor reco-grid">
-    <div class="rv izq">
-      <span class="etiqueta">OTRA TIENDA</span>
-      <h2 class="titulo reco-t">Reco Variedades</h2>
-      <p class="texto">Un espacio aparte con cosas usadas, accesorios y artículos de colección.</p>
-      <a class="btn morado" href="#" data-tienda="reco" target="_blank" rel="noopener">Visitar Reco Variedades<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="chips">
-      <a class="chip rv der" href="#" data-tienda="reco" target="_blank" rel="noopener"><div><span>01</span>Cosas usadas</div><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="chip rv der" style="--d:.15s" href="#" data-tienda="reco" target="_blank" rel="noopener"><div><span>02</span>Accesorios</div><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="chip rv der" style="--d:.3s" href="#" data-tienda="reco" target="_blank" rel="noopener"><div><span>03</span>Artículos de colección</div><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
   </div>
 </section>
 
@@ -544,33 +526,17 @@ h2.titulo.reco-t{color:var(--morado-osc)}
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#sol"></use></svg>
   </div>
   <p>RETRO</p>
-  <div class="pie-links">
-    <a href="#" data-tienda="retro" target="_blank" rel="noopener">Tienda RETRO</a>
-    <a href="#" data-tienda="reco" class="r" target="_blank" rel="noopener">Reco Variedades</a>
-    <a href="voluntariado.html">Comunidad Retro</a>
-    <a href="nosotros.html">Nosotros</a>
-  </div>
+  <div class="pie-links"><a href="tienda.html">Tienda</a><a href="probador.html">Probador 3D</a><a href="voluntariado.html">Comunidad RETRO</a><a href="nosotros.html">Nosotros</a></div>
   <div class="copy">© RETRO</div>
 </section>
 
 <script>
 (function(){
 
-/* =====================================================
-   ENLACES DE TUS TIENDAS EN RECURRENTE (pega aquí los tuyos)
-===================================================== */
-const TIENDA_RETRO = 'https://PEGA-AQUI-EL-ENLACE-DE-TU-TIENDA-RETRO';
-const TIENDA_RECO  = 'https://PEGA-AQUI-EL-ENLACE-DE-RECO-VARIEDADES';
+/* La tienda y el probador funcionan sin servicios externos de pago. */
 
 /* Productos del carrusel (agrega o quita los que quieras) */
-const PRODUCTOS = [
-  {n:'Camiseta clásica', p:25, i:'imagen1.jpg'},
-  {n:'Sudadera retro',   p:45, i:'img/producto2.jpg'},
-  {n:'Jeans rectos',     p:50, i:'img/producto3.jpg'},
-  {n:'Chaqueta ligera',  p:60, i:'img/producto4.jpg'},
-  {n:'Gorra RETRO',      p:18, i:'img/producto5.jpg'},
-  {n:'Camisa casual',    p:35, i:'img/producto6.jpg'}
-];
+const PRODUCTOS = [];
 
 const sinMov = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PH = '<svg class="ph" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg>';
@@ -591,18 +557,6 @@ for(let n = 1; n <= 10; n++){
     '<img src="img/cliente' + n + '.jpg" alt="Cliente ' + n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div></div>';
 }
 document.getElementById('pista-cli').innerHTML = htmlCli;
-
-/* ---------- Enlaces a Recurrente ---------- */
-document.querySelectorAll('[data-tienda]').forEach(function(a){
-  a.href = a.dataset.tienda === 'reco' ? TIENDA_RECO : TIENDA_RETRO;
-});
-document.addEventListener('click', function(e){
-  const a = e.target.closest('[data-tienda]');
-  if(a && a.getAttribute('href').indexOf('PEGA-AQUI') !== -1){
-    e.preventDefault();
-    alert('Falta pegar el enlace de tu tienda de Recurrente en el código (TIENDA_RETRO / TIENDA_RECO).');
-  }
-});
 
 /* ---------- Menú de celular ---------- */
 {const b=document.getElementById('menuBtn'),n=document.getElementById('nav');
