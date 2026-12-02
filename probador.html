@@ -17,38 +17,51 @@
 <div class="privacy"><strong>Tu privacidad importa.</strong> La foto se procesa únicamente en esta página, en tu navegador. No se envía a R-TRO ni se guarda en servidores, perfiles o historial. Al cerrar o reiniciar el probador, se elimina de esta experiencia.</div>
 <div class="btnrow"><button class="btn" id="reset" type="button">REINICIAR Y ELIMINAR FOTO</button><button class="btn light" id="view" type="button">VISTA LATERAL</button></div>
 <div class="result" id="result">Avatar de referencia: ajusta los controles para cambiar su apariencia.</div></section>
-<section class="stage"><div class="stagehead"><span>R-TRO / VIRTUAL FIT</span><span id="viewLabel">VISTA FRONTAL</span></div><svg id="avatar" class="avatar" viewBox="0 0 500 620" role="img" aria-label="Avatar 3D estilizado con playera"><defs>
-<linearGradient id="skin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5c9a8"/><stop offset=".5" stop-color="#d99b78"/><stop offset="1" stop-color="#9f624d"/></linearGradient>
-<linearGradient id="shirtShade" x1="0" x2="1"><stop stop-color="#ffffff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-<linearGradient id="pants" x1="0" x2="1"><stop stop-color="#555"/><stop offset="1" stop-color="#171717"/></linearGradient>
-<radialGradient id="bg" cx="35%" cy="20%"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8e8e4"/></radialGradient>
-<clipPath id="faceClip"><ellipse cx="250" cy="105" rx="43" ry="53"/></clipPath>
-</defs><ellipse cx="250" cy="570" rx="120" ry="17" fill="#000" opacity=".08"/><g id="person">
-<path d="M213 145 Q205 180 195 198 L305 198 Q295 180 287 145Z" fill="url(#skin)"/>
-<path id="head" d="M207 55 Q215 20 250 22 Q287 22 294 58 L290 112 Q282 155 250 158 Q218 155 210 112Z" fill="url(#skin)" stroke="#9f715b" stroke-width="2"/>
-<path d="M207 78 Q195 26 250 17 Q305 22 294 79 Q280 49 250 48 Q224 49 207 78" fill="#29221f"/>
-<g id="facePhoto" clip-path="url(#faceClip)" style="display:none"><image id="faceImage" x="205" y="48" width="90" height="115" preserveAspectRatio="xMidYMid slice"/></g>
-<path d="M224 99 Q232 94 239 99 M261 99 Q269 94 276 99" stroke="#55392e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M249 103 L245 119 Q250 123 255 119" fill="none" stroke="#9a604e" stroke-width="2"/><path d="M235 135 Q250 143 265 135" stroke="#8e5149" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path id="bodyShirt" d="M200 182 Q175 185 157 212 L130 285 L171 302 L188 263 L180 390 Q250 420 320 390 L312 263 L329 302 L370 285 L343 212 Q325 185 300 182 L280 168 Q250 184 220 168Z" fill="#171717" stroke="#111" stroke-width="3"/>
-<path d="M220 168 Q250 194 280 168" fill="none" stroke="#555" stroke-width="8"/>
-<path d="M200 192 Q250 220 300 192 L309 383 Q250 402 191 383Z" fill="url(#shirtShade)"/>
-<g id="brandmark" fill="#ff6a00"><circle cx="250" cy="265" r="13"/><path d="M237 265h26v3h-26zm2 6h22v3h-22zm3 6h16v3h-16z"/></g>
-<path d="M180 390 Q250 410 320 390 L332 545 Q300 558 270 548 L250 430 L230 548 Q200 558 168 545Z" fill="url(#pants)" stroke="#222" stroke-width="3"/>
-<path d="M250 430V545" stroke="#777" opacity=".4"/><path d="M168 545 Q197 555 230 548 L232 571 Q194 583 155 568Z M270 548 Q303 556 332 545 L345 568 Q307 583 268 571Z" fill="#222"/>
+<section class="stage"><div class="stagehead"><span>R-TRO / VIRTUAL FIT</span><span id="viewLabel">VISTA FRONTAL</span></div><svg id="avatar" class="avatar" viewBox="0 0 500 620" role="img" aria-label="Avatar ilustrado R-TRO con playera"><defs>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8d9c1"/><stop offset=".42" stop-color="#e9b99a"/><stop offset=".78" stop-color="#c98d70"/><stop offset="1" stop-color="#9c6654"/></linearGradient>
+<linearGradient id="shirtShade" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#fff" stop-opacity=".23"/><stop offset=".38" stop-color="#fff" stop-opacity=".035"/><stop offset=".76" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+<linearGradient id="pants" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#55565a"/><stop offset=".48" stop-color="#292a2d"/><stop offset="1" stop-color="#111214"/></linearGradient>
+<linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#45464a"/><stop offset="1" stop-color="#151619"/></linearGradient>
+<filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="faceClip"><path d="M209 61 Q211 28 250 27 Q290 28 291 66 L287 111 Q280 151 250 155 Q220 151 213 111Z"/></clipPath>
+</defs>
+<ellipse cx="250" cy="578" rx="108" ry="15" fill="#000" opacity=".12" filter="url(#shadow)"/>
+<g id="person">
+<path d="M184 379 Q215 391 248 390 L244 540 L236 572 L184 572 L184 530Z" fill="url(#pants)"/><path d="M252 390 Q285 391 316 379 L317 530 L316 572 L264 572 L257 535Z" fill="url(#pants)"/>
+<path d="M184 540 Q210 549 241 541 L237 566 Q228 576 181 574 L165 586 Q159 592 168 596 L239 596 Q251 592 249 580 L246 551Z M260 550 Q288 550 318 540 L321 567 Q337 578 339 588 Q338 596 326 597 L263 597 Q251 594 254 582Z" fill="url(#shoe)"/>
+<path d="M171 588 Q204 594 240 587 M262 587 Q300 594 334 588" fill="none" stroke="#aaa" stroke-opacity=".35" stroke-width="2"/>
+<path d="M194 180 Q174 183 160 204 Q145 234 137 280 L128 351 Q127 369 139 375 Q151 380 157 363 L177 298 L194 251Z M306 180 Q326 183 340 204 Q355 234 363 280 L372 351 Q373 369 361 375 Q349 380 343 363 L323 298 L306 251Z" fill="url(#skin)" stroke="#a8755e" stroke-width="1.2"/>
+<path d="M224 139 Q226 170 215 185 Q250 204 285 185 Q274 169 276 139Z" fill="url(#skin)"/>
+<ellipse cx="207" cy="96" rx="10" ry="17" fill="url(#skin)"/><ellipse cx="293" cy="96" rx="10" ry="17" fill="url(#skin)"/>
+<path id="head" d="M209 61 Q211 28 250 27 Q290 28 291 66 L287 111 Q280 151 250 155 Q220 151 213 111Z" fill="url(#skin)" stroke="#b47c63" stroke-width="1.2"/>
+<g id="hairMale"><path d="M207 91 Q198 53 218 33 Q233 15 259 20 Q292 20 300 52 Q304 72 292 92 L287 68 Q274 49 250 48 Q226 48 211 71Z" fill="#25201e"/><path d="M211 66 Q224 31 255 29 Q279 29 292 51 Q271 39 252 43 Q229 43 211 66Z" fill="#514039" opacity=".65"/></g>
+<g id="hairFemale" style="display:none"><path d="M207 104 Q194 65 207 39 Q220 14 252 17 Q286 17 298 43 Q308 69 293 112 L287 84 Q280 52 251 49 Q222 50 213 83Z M208 77 Q190 118 207 151 Q216 158 221 145 L219 101Z M292 77 Q310 118 293 151 Q284 158 279 145 L281 101Z" fill="#29211f"/></g>
+<g id="faceFeatures"><path d="M224 94 Q233 89 240 94 M260 94 Q268 89 276 94" fill="none" stroke="#553b32" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="232" cy="101" rx="3.1" ry="2.4" fill="#292321"/><ellipse cx="268" cy="101" rx="3.1" ry="2.4" fill="#292321"/><circle cx="233" cy="100" r=".8" fill="#fff"/><circle cx="269" cy="100" r=".8" fill="#fff"/><path d="M250 103 Q247 115 245 120 Q250 124 255 120 M235 134 Q250 141 265 134" fill="none" stroke="#985b51" stroke-width="2" stroke-linecap="round"/></g>
+<g id="facePhoto" clip-path="url(#faceClip)" style="display:none"><image id="faceImage" x="205" y="25" width="90" height="132" preserveAspectRatio="xMidYMid slice"/></g>
+<g id="shirtGroup">
+<path d="M204 178 Q183 180 166 199 L145 248 Q157 270 183 274 L195 246 L190 392 Q250 414 310 392 L305 246 L317 274 Q343 270 355 248 L334 199 Q317 180 296 178 L278 168 Q250 190 222 168Z" fill="#171717" stroke="#101010" stroke-width="2"/>
+<path d="M166 201 Q151 223 145 248 Q158 264 180 268 L195 220Z M334 201 Q349 223 355 248 Q342 264 320 268 L305 220Z" fill="#fff" opacity=".09"/>
+<path d="M220 168 Q250 197 280 168 Q273 194 250 198 Q227 194 220 168Z" fill="#080808"/><path d="M224 171 Q250 194 276 171" fill="none" stroke="#777" stroke-opacity=".65" stroke-width="2"/>
+<path d="M195 220 Q190 292 195 388 Q250 406 305 388 Q310 292 305 220Z" fill="url(#shirtShade)"/>
+<path d="M195 246 Q205 256 211 270 M305 246 Q295 256 289 270" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/><path d="M190 392 Q250 408 310 392" fill="none" stroke="#777" stroke-opacity=".45" stroke-width="2"/>
+<g id="brandmark"><circle cx="250" cy="276" r="13" fill="#ff6a00"/><path d="M237 275h26v2h-26zm2 5h22v2h-22zm4 5h14v2h-14z" fill="#171717"/></g></g>
+<path d="M211 335 Q220 344 226 363 M289 335 Q280 344 274 363" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
 </g></svg><div class="caption">Simulación visual orientativa. No representa el calce exacto de una prenda real.</div></section></div>
 <p class="disclaimer">Esta herramienta funciona localmente y no utiliza servicios externos. La complexión se representa de forma aproximada: estatura y peso no determinan por sí solos las medidas corporales. Para una recomendación de talla fiable añadiremos las medidas reales de cada playera (pecho, largo, hombros y manga) cuando estén disponibles.</p></main>
 <script>
 (function(){
-const $=id=>document.getElementById(id),height=$('height'),weight=$('weight'),gender=$('gender'),fit=$('fit'),shirt=$('shirt'),face=$('face'),person=$('person'),body=$('bodyShirt'),avatar=$('avatar');
+const $=id=>document.getElementById(id),height=$('height'),weight=$('weight'),gender=$('gender'),fit=$('fit'),shirt=$('shirt'),face=$('face'),person=$('person'),body=$('shirtGroup'),avatar=$('avatar');
 let faceUrl=null,side=false;
 function update(){
  const h=+height.value,w=+weight.value,isF=gender.value==='f',ratio=Math.max(.82,Math.min(1.22,.83+(w-42)/93*.39)),fitScale=fit.value==='oversize'?1.15:fit.value==='fitted'?.91:1;
  $('heightOut').textContent=h+' cm';$('weightOut').textContent=w+' kg';
- const torso=ratio*fitScale,shoulder=isF?0.92:1;
- body.setAttribute('transform','translate(250 0) scale('+torso*shoulder+',1) translate(-250 0)');
+ const torso=ratio*fitScale,shoulder=isF?0.94:1;
+ $('shirtGroup').setAttribute('transform','translate(250 0) scale('+torso*shoulder+',1) translate(-250 0)');
  body.setAttribute('fill',shirt.value);
+ $('hairMale').style.display=isF?'none':'block';$('hairFemale').style.display=isF?'block':'none';
+ $('faceFeatures').style.display=faceUrl?'none':'block';
  $('result').textContent='Avatar '+(isF?'femenino':'masculino')+' · '+h+' cm · '+w+' kg · ajuste '+({regular:'regular',fitted:'ajustado',oversize:'oversize'}[fit.value])+'.';
- avatar.style.transform='scale('+(0.9+(h-145)/60*.12)+')';
+ avatar.style.transform='scale('+(0.92+(h-145)/60*.1)+')';
 }
 [height,weight,gender,fit,shirt].forEach(el=>el.addEventListener('input',update));
 face.addEventListener('change',()=>{
