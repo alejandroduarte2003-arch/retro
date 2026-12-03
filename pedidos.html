@@ -18,7 +18,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 (()=>{
-const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY),$=id=>document.getElementById(id);let orders=[],channel=null,productCategories={},reportRows=[];
+const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY),$=id=>document.getElementById(id);let orders=[],channel=null,productCategories={},reportRows=[],canOrdersAccess=false;
 const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=v=>"Q"+Number(v||0).toFixed(2);
 const date=v=>new Date(v).toLocaleString("es-GT",{dateStyle:"medium",timeStyle:"short"});
@@ -27,15 +27,15 @@ async function verify(){
  const {data:{session}}=await db.auth.getSession();
  if(!session){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
  const [{data:admin},{data:perm}]=await Promise.all([db.from("rtro_admins").select("user_id").eq("user_id",session.user.id).maybeSingle(),db.from("rtro_user_permissions").select("permissions,is_active").eq("user_id",session.user.id).maybeSingle()]);
- const canOrders=!!admin||!!(perm&&perm.is_active&&perm.permissions?.orders),canReports=!!admin||!!(perm&&perm.is_active&&perm.permissions?.reports);
+ const canOrders=!!admin||!!(perm&&perm.is_active&&perm.permissions?.orders),canReports=!!admin||!!(perm&&perm.is_active&&perm.permissions?.reports);canOrdersAccess=canOrders;
  if(!canOrders&&!canReports){$("login").classList.remove("hidden");$("app").classList.add("hidden");notify("loginMsg","Tu cuenta no tiene permiso para consultar pedidos ni reportes. Regresa al panel principal.");return}
  $("login").classList.add("hidden");$("app").classList.remove("hidden");
  $("orders").classList.toggle("hidden",!canOrders);$("refresh").classList.toggle("hidden",!canOrders);$("openReport").classList.toggle("hidden",!canReports);
  if(!canOrders){$("summary").classList.add("hidden");$("orders").classList.add("hidden");$("reportPanel").classList.remove("hidden");}
- await loadProductCategories();await loadOrders();if(canOrders)subscribe();
+ await loadProductCategories();await loadOrders();if(canOrders)subscribe();if(location.hash==="#reportes"&&canReports){$("reportPanel").classList.remove("hidden");$("reportPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 }
 async function loadOrders(){
- const {data,error}=await db.from("rtro_orders").select("*").order("created_at",{ascending:false});
+ const columns=canOrdersAccess?"*":"id,created_at,status,items,subtotal,shipping,total";const {data,error}=await db.from("rtro_orders").select(columns).order("created_at",{ascending:false});
  if(error){$("orders").textContent="No se pudieron cargar los pedidos. Verifica tu conexión.";return}
  orders=data||[];const pending=orders.filter(o=>o.status==="pendiente").length;
  $("summary").textContent=orders.length+" pedido(s) registrados · "+pending+" pendiente(s)";renderReport();
