@@ -105,7 +105,7 @@ function subscribe(){
 }
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMsg").classList.add("hidden");const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){notify("loginMsg","No se pudo iniciar sesión. Revisa tus datos.");return}verify()});
 
-$("refresh").onclick=loadOrders;$("closeReport").onclick=()=>$("reportPanel").classList.add("hidden");$("generateReport").onclick=renderReport;$("exportReport").onclick=exportReport;
+$("refresh").onclick=loadOrders;$("orderSearch").addEventListener("input",renderOrderList);$("statusFilter").addEventListener("change",renderOrderList);$("closeReport").onclick=()=>$("reportPanel").classList.add("hidden");$("generateReport").onclick=renderReport;$("exportReport").onclick=exportReport;
 verify();
 })();
 </script>
