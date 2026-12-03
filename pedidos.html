@@ -8,7 +8,7 @@
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">R<b>-</b>TRO</a><nav><a href="admin.html">Administración</a><a href="tienda.html">Tienda</a></nav></header>
+<header><a class="logo" href="panel.html">R<b>-</b>TRO · Panel</a><nav><a href="panel.html">Panel principal</a><a href="admin.html">Productos</a><a href="tienda.html">Tienda</a></nav></header>
 <main class="wrap">
 <section id="login" class="panel"><span class="eyebrow">ÁREA PRIVADA</span><h1>Pedidos</h1><p class="muted">Inicia sesión con la cuenta autorizada de R-TRO para consultar y gestionar los pedidos recibidos.</p><form id="loginForm"><div class="fields"><div class="field full"><label>CORREO</label><input id="email" type="email" autocomplete="username" required></div><div class="field full"><label>CONTRASEÑA</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button>Iniciar sesión</button></div></form><div id="loginMsg" class="msg hidden"></div></section>
 <section id="app" class="hidden">
@@ -26,9 +26,13 @@ const notify=(id,msg)=>{$(id).textContent=msg;$(id).classList.remove("hidden")};
 async function verify(){
  const {data:{session}}=await db.auth.getSession();
  if(!session){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
- const {data,error}=await db.from("rtro_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
- if(error||!data){await db.auth.signOut();$("login").classList.remove("hidden");$("app").classList.add("hidden");notify("loginMsg","Esta cuenta no está autorizada como administradora de R-TRO.");return}
- $("login").classList.add("hidden");$("app").classList.remove("hidden");await loadProductCategories();await loadOrders();subscribe();
+ const [{data:admin},{data:perm}]=await Promise.all([db.from("rtro_admins").select("user_id").eq("user_id",session.user.id).maybeSingle(),db.from("rtro_user_permissions").select("permissions,is_active").eq("user_id",session.user.id).maybeSingle()]);
+ const canOrders=!!admin||!!(perm&&perm.is_active&&perm.permissions?.orders),canReports=!!admin||!!(perm&&perm.is_active&&perm.permissions?.reports);
+ if(!canOrders&&!canReports){$("login").classList.remove("hidden");$("app").classList.add("hidden");notify("loginMsg","Tu cuenta no tiene permiso para consultar pedidos ni reportes. Regresa al panel principal.");return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");
+ $("orders").classList.toggle("hidden",!canOrders);$("refresh").classList.toggle("hidden",!canOrders);$("openReport").classList.toggle("hidden",!canReports);
+ if(!canOrders){$("summary").classList.add("hidden");$("orders").classList.add("hidden");$("reportPanel").classList.remove("hidden");}
+ await loadProductCategories();await loadOrders();if(canOrders)subscribe();
 }
 async function loadOrders(){
  const {data,error}=await db.from("rtro_orders").select("*").order("created_at",{ascending:false});
