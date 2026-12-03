@@ -23,6 +23,7 @@
 <button data-section="reports"><span class="ico">▤</span>Generar reportes</button>
 <button data-section="orders"><span class="ico">▣</span>Pedidos</button>
 <button data-section="products"><span class="ico">◇</span>Productos</button>
+<button data-section="pricing"><span class="ico">Ｑ</span>Cálculo de precios</button>
 <button data-section="settings"><span class="ico">⚙</span>Configuración</button>
 </nav>
 <div class="side-bottom"><div class="user-chip" id="userEmail"></div><button id="logout" class="secondary" style="width:100%">Cerrar sesión</button></div>
@@ -44,14 +45,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
 <script>
 (()=>{const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY),$=id=>document.getElementById(id);
-const MODULES=[["dashboard","Dashboard"],["calendar","Calendario"],["reports","Generar reportes"],["orders","Pedidos"],["products","Productos"],["settings","Configuración"]];
+const MODULES=[["dashboard","Dashboard"],["calendar","Calendario"],["reports","Generar reportes"],["orders","Pedidos"],["products","Productos"],["pricing","Cálculo de precios"],["settings","Configuración"]];
 let user=null,permissions={},isAdmin=false,orders=[],events=[],month=new Date();
 const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=n=>"Q"+Number(n||0).toFixed(2);
 const fmtDate=d=>new Date(d).toLocaleDateString("es-GT",{day:"2-digit",month:"short"});
 function msg(id,t){$(id).textContent=t}
 function renderPermissionInputs(){ $("newPermissions").innerHTML=MODULES.filter(([k])=>k!=="settings").map(([k,n])=>'<label class="permission"><input type="checkbox" value="'+k+'" '+(k==="dashboard"?"checked":"")+'> '+n+'</label>').join("");}
-function showSection(name){if(!permissions[name])return;if(name==="orders"){location.href="pedidos.html";return}document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===name));document.querySelectorAll("[data-section]").forEach(b=>b.classList.toggle("active",b.dataset.section===name));$("currentTitle").textContent=MODULES.find(x=>x[0]===name)?.[1]||"Panel";if(name==="calendar")loadCalendar();if(name==="settings")loadUsers();}
+function showSection(name){if(!permissions[name])return;if(name==="orders"){location.href="pedidos.html";return}if(name==="pricing"){location.href="calculo-precios.html";return}document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===name));document.querySelectorAll("[data-section]").forEach(b=>b.classList.toggle("active",b.dataset.section===name));$("currentTitle").textContent=MODULES.find(x=>x[0]===name)?.[1]||"Panel";if(name==="calendar")loadCalendar();if(name==="settings")loadUsers();}
 function applyNav(){document.querySelectorAll("[data-section]").forEach(b=>{const allowed=!!permissions[b.dataset.section];b.classList.toggle("hidden",!allowed);b.onclick=()=>showSection(b.dataset.section)});document.querySelectorAll("[data-go]").forEach(a=>{a.classList.toggle("hidden",!permissions[a.dataset.go]);a.onclick=e=>{e.preventDefault();showSection(a.dataset.go)}});if(!permissions.dashboard){const first=MODULES.find(x=>permissions[x[0]]);if(first)showSection(first[0]);}}
 async function verify(){const {data:{session}}=await db.auth.getSession();if(!session){$("loginView").classList.remove("hidden");$("shell").classList.add("hidden");return}user=session.user;const [{data:admin},{data:perm,error}]=await Promise.all([db.from("rtro_admins").select("user_id").eq("user_id",user.id).maybeSingle(),db.from("rtro_user_permissions").select("*").eq("user_id",user.id).maybeSingle()]);isAdmin=!!admin;if(!isAdmin&&(!perm||error||!perm.is_active)){await db.auth.signOut();$("loginView").classList.remove("hidden");$("shell").classList.add("hidden");$("loginMsg").textContent="Esta cuenta no tiene acceso activo al panel.";return}permissions=isAdmin?Object.fromEntries(MODULES.map(([k])=>[k,true])):(perm.permissions||{});if(!isAdmin)permissions.settings=false;$("userEmail").textContent=user.email||"";$("loginView").classList.add("hidden");$("shell").classList.remove("hidden");$("todayLabel").textContent=new Date().toLocaleDateString("es-GT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});applyNav();renderPermissionInputs();if(permissions.dashboard)loadDashboard();if(permissions.calendar)loadCalendar();}
 $("loginForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent="No se pudo iniciar sesión. Revisa tus datos.";return}verify()};
