@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cálculo de precios | R-TRO</title>
+<style>
+:root{--o:#f36b21;--ink:#111;--muted:#777;--line:#e7e7e4;--paper:#f6f6f4;--green:#28633b;--red:#922d2d}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}button,input,select{font:inherit}button{border:0;background:#111;color:#fff;padding:11px 15px;font-size:12px;font-weight:bold;cursor:pointer}button.secondary{background:#eee;color:#111}button.danger{background:#8c2929}button:disabled{opacity:.45;cursor:not-allowed}a{color:inherit;text-decoration:none}.hidden{display:none!important}.shell{min-height:100vh;display:grid;grid-template-columns:225px 1fr}.sidebar{background:#111;color:#fff;padding:25px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{font-size:24px;font-weight:900;letter-spacing:2px;padding:5px 10px 30px}.brand b{color:var(--o)}.nav-label{font-size:9px;color:#777;letter-spacing:2px;padding:10px}.nav{display:grid;gap:5px}.nav a{padding:12px 11px;color:#bbb;font-size:12px}.nav a.active,.nav a:hover{background:#252525;color:#fff}.nav a.active:before{content:"";display:inline-block;width:3px;height:15px;background:var(--o);margin:0 12px 0 -11px;vertical-align:middle}.side-bottom{margin-top:auto;border-top:1px solid #292929;padding-top:15px}.side-bottom a{display:block;color:#aaa;font-size:12px;padding:10px}.content{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{font-size:12px;color:var(--muted)}.main{max-width:1320px;margin:auto;padding:30px 32px 60px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{font-size:9px;color:var(--o);font-weight:bold;letter-spacing:2px}h1{font-size:29px;margin:8px 0 5px}h2{font-size:16px;margin:0 0 15px}.muted{font-size:12px;color:var(--muted);line-height:1.65}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.8fr);gap:15px;align-items:start}.surface{background:#fff;border:1px solid var(--line);padding:21px;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:9px;font-weight:bold;letter-spacing:.7px;color:#555}.field input,.field select{width:100%;min-width:0;border:1px solid #d9d9d6;background:#fff;padding:11px;font-size:13px;border-radius:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.section-head h2{margin:0}.cost-row{display:grid;grid-template-columns:minmax(130px,1.5fr) minmax(100px,.8fr) minmax(115px,.8fr) 92px 36px;gap:8px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.cost-row:first-child{border-top:0}.cost-row input,.cost-row select{padding:10px;font-size:12px}.cost-row button{padding:9px 0;background:#f1eeee;color:#8b2929;font-size:16px}.cost-empty{padding:22px 0;color:var(--muted);font-size:12px}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}.summary-card{background:#111;color:#fff;padding:21px;margin-bottom:14px}.summary-card .eyebrow{color:#ff9a61}.big-price{font-size:36px;font-weight:800;letter-spacing:-1px;margin:8px 0}.summary-card small{color:#bbb;font-size:11px}.metric-list{display:grid;gap:0}.metric-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.metric-row:last-child{border:0}.metric-row span{color:var(--muted)}.metric-row strong{text-align:right}.status{display:inline-block;padding:7px 9px;font-size:10px;font-weight:bold;letter-spacing:.6px;background:#eee}.status.profit{background:#e8f3eb;color:var(--green)}.status.loss{background:#f8eaea;color:var(--red)}.status.break{background:#fff1df;color:#805016}.notice{padding:12px;background:#fff4e9;color:#75421f;font-size:11px;line-height:1.5;margin-top:12px}.saved-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.saved-row:first-child{border-top:0}.saved-row strong{font-size:12px}.saved-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.saved-actions{display:flex;gap:6px;flex-wrap:wrap}.saved-actions button{padding:8px 10px;font-size:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.login{max-width:420px;margin:10vh auto;background:#fff;border:1px solid var(--line);padding:25px}.login .field{margin:12px 0}.login input{width:100%;padding:12px;border:1px solid #ddd}.msg{font-size:11px;color:#8a3d18;margin-top:12px}.empty{padding:18px 0;color:var(--muted);font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.shell{grid-template-columns:190px 1fr}.main{padding:24px 20px}}
+@media(max-width:650px){.shell{display:block}.sidebar{position:relative;height:auto;padding:12px}.brand{padding:4px 8px 12px}.nav-label{display:none}.nav{display:flex;overflow-x:auto}.nav a{white-space:nowrap;padding:10px}.nav a.active:before{display:none}.side-bottom{display:none}.topbar{height:48px;padding:0 14px}.main{padding:20px 13px}.head{align-items:flex-start;flex-direction:column}.surface{padding:16px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.cost-row{grid-template-columns:1fr 1fr 36px;gap:7px}.cost-row .desc{grid-column:1/3}.cost-row .scope{grid-column:1/2}.cost-row .operation{grid-column:2/3}.cost-row .amount{grid-column:1/3}.cost-row button{grid-column:3;grid-row:1}.saved-row{align-items:flex-start;flex-direction:column}.big-price{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="login" class="login hidden"><span class="eyebrow">R-TRO · ÁREA PRIVADA</span><h1>Cálculo de precios</h1><p class="muted">Inicia sesión con una cuenta autorizada para usar este módulo.</p><form id="loginForm"><div class="field"><label>CORREO</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>CONTRASEÑA</label><input id="password" type="password" required autocomplete="current-password"></div><button>Iniciar sesión</button></form><div id="loginMsg" class="msg"></div></div>
+<div id="shell" class="shell hidden">
+<aside class="sidebar"><a class="brand" href="panel.html">R<b>-</b>TRO</a><div class="nav-label">MENÚ PRINCIPAL</div><nav class="nav"><a href="panel.html">Panel principal</a><a href="pedidos.html">Pedidos</a><a href="admin.html">Productos</a><a href="calculo-precios.html" class="active">Cálculo de precios</a></nav><div class="side-bottom"><a href="panel.html">← Volver al panel</a></div></aside>
+<div class="content"><div class="topbar"><span class="crumb">R-TRO / <strong>Cálculo de precios</strong></span><span class="muted" id="userLabel"></span></div>
+<main class="main">
+<div class="head"><div><span class="eyebrow">COSTOS · RENTABILIDAD · PRECIO</span><h1>Cálculo de precios</h1><p class="muted">Registra todos los costos, identifica el punto de equilibrio y calcula cuánto debes cobrar para alcanzar tu margen.</p></div><div class="actions"><button class="secondary" id="newCalc">Nuevo cálculo</button></div></div>
+<div class="layout">
+<div>
+<section class="surface"><div class="section-head"><h2>1. Producto y producción</h2></div><div class="form-grid"><div class="field full"><label>NOMBRE DEL PRODUCTO / SERVICIO</label><input id="productName" maxlength="120" placeholder="Ej. Playera R-TRO diseño clásico"></div><div class="field"><label>UNIDADES QUE PRODUCIRÁS</label><input id="quantity" type="number" min="1" step="1" value="1"></div><div class="field"><label>PRECIO DE VENTA ACTUAL (Q)</label><input id="currentPrice" type="number" min="0" step="0.01" value="0"></div></div><p class="hint">La cantidad permite repartir gastos de lote (por ejemplo, envío de materiales o preparación) entre las unidades producidas.</p></section>
+<section class="surface"><div class="section-head"><h2>2. Costos y ajustes</h2><button class="secondary" id="addCost" type="button">+ Agregar gasto</button></div><div id="costRows"></div><p class="hint">Cada concepto puede sumarse o restarse. Indica si el monto corresponde a una unidad o al lote completo. Las restas sirven para registrar descuentos, recuperaciones o aportes que reducen el costo asumido.</p></section>
+<section class="surface"><div class="section-head"><h2>3. Margen y cargos de venta</h2></div><div class="form-grid"><div class="field"><label>GANANCIA DESEADA (% DEL PRECIO DE VENTA)</label><input id="margin" type="number" min="0" max="90" step="0.1" value="25"></div><div class="field"><label>COMISIONES / CARGOS SOBRE LA VENTA (%)</label><input id="fees" type="number" min="0" max="90" step="0.1" value="0"></div></div><p class="hint">Incluye aquí cargos que se calculan como porcentaje del precio cobrado: comisión de tarjeta, plataforma o retención. No repitas aquí un gasto que ya registraste como monto fijo.</p></section>
+<div class="actions"><button id="saveCalc">Guardar cálculo</button><button class="secondary" id="resetCalc">Limpiar formulario</button><span class="muted" id="saveMsg"></span></div>
+</div>
+<div>
+<section class="summary-card"><span class="eyebrow">PRECIO RECOMENDADO</span><div class="big-price" id="recommended">Q0.00</div><small id="recommendNote">Completa los costos para calcular.</small></section>
+<section class="surface"><h2>Resultado financiero por unidad</h2><div class="metric-list"><div class="metric-row"><span>Costo neto por unidad</span><strong id="unitCost">Q0.00</strong></div><div class="metric-row"><span>Costo total del lote</span><strong id="batchCost">Q0.00</strong></div><div class="metric-row"><span>Precio de equilibrio</span><strong id="breakEven">Q0.00</strong></div><div class="metric-row"><span>Ganancia por unidad al recomendado</span><strong id="profitUnit">Q0.00</strong></div><div class="metric-row"><span>Ganancia total del lote</span><strong id="profitBatch">Q0.00</strong></div></div><div class="notice" id="formulaNote">El precio recomendado considera el margen deseado y los cargos porcentuales de venta.</div></section>
+<section class="surface"><h2>¿Qué pasa con tu precio actual?</h2><div class="metric-row"><span>Precio que estás cobrando</span><strong id="sellingNow">Q0.00</strong></div><div class="metric-row"><span>Ganancia / pérdida por unidad</span><strong id="currentProfit">Q0.00</strong></div><div style="margin-top:12px"><span id="resultStatus" class="status break">SIN PRECIO</span></div><p class="hint" id="resultExplanation">Ingresa el precio actual para evaluar su rentabilidad.</p></section>
+<section class="surface"><div class="section-head"><h2>Cálculos guardados</h2><span class="muted" id="savedCount"></span></div><div id="savedList" class="empty">Cargando cálculos…</div></section>
+</div>
+</div>
+</main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+(()=> {
+const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY),$=id=>document.getElementById(id);
+let user=null,currentId=null,saved=[],costs=[],rowCounter=0;
+const money=n=>"Q"+(Number.isFinite(n)?n:0).toFixed(2);
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=id=>Math.max(0,Number($(id).value)||0);
+function flash(message){$("saveMsg").textContent=message;}
+function makeCost(item={description:"",amount:0,operation:"add",scope:"unit"}){return {...item,_key:++rowCounter};}
+function addCost(item){costs.push(makeCost(item));renderCosts();calculate();}
+function renderCosts(){
+ const host=$("costRows");
+ host.innerHTML=costs.length?costs.map((x,i)=>'<div class="cost-row" data-key="'+x._key+'"><div class="field desc"><label>DESCRIPCIÓN</label><input data-field="description" maxlength="100" placeholder="Ej. Playera lisa, DTF, bolsa…" value="'+esc(x.description)+'"></div><div class="field amount"><label>MONTO (Q)</label><input data-field="amount" type="number" min="0" step="0.01" value="'+Number(x.amount||0)+'"></div><div class="field scope"><label>APLICA A</label><select data-field="scope"><option value="unit" '+(x.scope==="unit"?"selected":"")+'>Por unidad</option><option value="batch" '+(x.scope==="batch"?"selected":"")+'>Lote completo</option></select></div><div class="field operation"><label>OPERACIÓN</label><select data-field="operation"><option value="add" '+(x.operation==="add"?"selected":"")+'>Sumar (+)</option><option value="subtract" '+(x.operation==="subtract"?"selected":"")+'>Restar (−)</option></select></div><button type="button" data-remove="'+x._key+'" aria-label="Eliminar gasto">×</button></div>').join(""):'<div class="cost-empty">Aún no has agregado costos. Presiona “Agregar gasto” para comenzar.</div>';
+ host.querySelectorAll(".cost-row").forEach(row=>row.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("input",()=>{const item=costs.find(x=>x._key===Number(row.dataset.key));if(!item)return;item[el.dataset.field]=el.dataset.field==="amount"?Math.max(0,Number(el.value)||0):el.value;calculate();})));
+ host.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{costs=costs.filter(x=>x._key!==Number(b.dataset.remove));renderCosts();calculate();});
+}
+function calc(){
+ const qty=Math.max(1,Math.floor(num("quantity"))),fee=num("fees")/100,margin=num("margin")/100;
+ let batch=0;
+ costs.forEach(x=>{const sign=x.operation==="subtract"?-1:1;const amount=Math.max(0,Number(x.amount)||0);batch+=sign*amount*(x.scope==="batch"?1:qty);});
+ const unit=batch/qty,valid=unit>=0&&fee<1&&margin>=0&&fee+margin<1;
+ const breakEven=valid?unit/(1-fee):NaN,price=valid?unit/(1-fee-margin):NaN;
+ const current=num("currentPrice"),currentProfit=current*(1-fee)-unit;
+ return {qty,batch,unit,fee,margin,valid,breakEven,price,current,currentProfit,profitUnit:valid?price*(1-fee)-unit:NaN};
+}
+function calculate(){
+ const r=calc();
+ $("unitCost").textContent=money(r.unit);$("batchCost").textContent=money(r.batch);
+ $("recommended").textContent=r.valid?money(r.price):"—";
+ $("breakEven").textContent=r.valid?money(r.breakEven):"—";
+ $("profitUnit").textContent=r.valid?money(r.profitUnit):"—";
+ $("profitBatch").textContent=r.valid?money(r.profitUnit*r.qty):"—";
+ $("sellingNow").textContent=money(r.current);$("currentProfit").textContent=money(r.currentProfit);
+ $("recommendNote").textContent=r.valid?"Precio para obtener "+num("margin").toFixed(1)+"% de margen después de cargos.":"Revisa los porcentajes: margen + cargos deben ser menores a 100%.";
+ $("formulaNote").textContent=r.valid?"El precio de equilibrio cubre el costo y los cargos porcentuales, sin ganancia. El recomendado deja el margen indicado sobre el precio cobrado.":"El margen y los cargos porcentuales no pueden sumar 100% o más.";
+ const status=$("resultStatus");status.className="status";
+ if(r.current<=0){status.textContent="SIN PRECIO";status.classList.add("break");$("resultExplanation").textContent="Ingresa el precio actual que planeas cobrar para conocer el resultado.";}
+ else if(r.currentProfit>0.005){status.textContent="GANANCIA";status.classList.add("profit");$("resultExplanation").textContent="A este precio ganas "+money(r.currentProfit)+" por unidad después de cubrir los costos y cargos porcentuales.";}
+ else if(r.currentProfit< -0.005){status.textContent="PÉRDIDA";status.classList.add("loss");$("resultExplanation").textContent="A este precio pierdes "+money(Math.abs(r.currentProfit))+" por unidad. Necesitas cobrar al menos "+money(r.breakEven)+" para no perder.";}
+ else{status.textContent="PUNTO DE EQUILIBRIO";status.classList.add("break");$("resultExplanation").textContent="Estás cubriendo costos y cargos, pero no estás generando ganancia.";}
+ if(r.unit<0){$("resultExplanation").textContent="Los ajustes restados superan los costos sumados. Revisa los conceptos: el costo neto no debería ser negativo.";}
+ return r;
+}
+function formData(){return {product_name:$("productName").value.trim(),batch_quantity:Math.max(1,Math.floor(num("quantity"))),current_sale_price:num("currentPrice"),sales_fee_percent:num("fees"),target_margin_percent:num("margin"),cost_items:costs.map(({_key,...x})=>x)};}
+function fillForm(d){
+ currentId=d.id||null;$("productName").value=d.product_name||"";$("quantity").value=d.batch_quantity||1;$("currentPrice").value=d.current_sale_price||0;$("fees").value=d.sales_fee_percent??0;$("margin").value=d.target_margin_percent??25;costs=(d.cost_items||[]).map(makeCost);renderCosts();calculate();flash(currentId?"Editando cálculo guardado.":"");
+}
+function reset(){fillForm({product_name:"",batch_quantity:1,current_sale_price:0,sales_fee_percent:0,target_margin_percent:25,cost_items:[]});currentId=null;flash("Nuevo cálculo listo.");}
+async function save(){
+ const d=formData(),r=calculate();
+ if(d.product_name.length<2){flash("Escribe el nombre del producto.");$("productName").focus();return;}
+ if(!d.batch_quantity||d.sales_fee_percent+d.target_margin_percent>=100){flash("Revisa la cantidad y los porcentajes.");return;}
+ if(r.unit<0){flash("El costo neto no puede ser negativo. Revisa los gastos restados.");return;}
+ const payload={...d,updated_at:new Date().toISOString()};
+ let result;
+ if(currentId)result=await db.from("rtro_price_calculations").update(payload).eq("id",currentId).select().single();
+ else result=await db.from("rtro_price_calculations").insert({...payload,created_by:user.id}).select().single();
+ if(result.error){flash("No se pudo guardar. Verifica tu conexión e inténtalo de nuevo.");return;}
+ currentId=result.data.id;flash("Cálculo guardado correctamente.");await loadSaved();
+}
+async function loadSaved(){
+ const {data,error}=await db.from("rtro_price_calculations").select("*").order("updated_at",{ascending:false});
+ if(error){$("savedList").textContent="No se pudieron cargar los cálculos guardados.";return;}
+ saved=data||[];$("savedCount").textContent=saved.length+" guardado(s)";
+ $("savedList").innerHTML=saved.length?saved.map(x=>{const cost=(x.cost_items||[]).reduce((s,i)=>s+(i.operation==="subtract"?-1:1)*Number(i.amount||0)*(i.scope==="batch"?1:x.batch_quantity),0)/Math.max(1,x.batch_quantity);const f=Number(x.sales_fee_percent||0)/100,m=Number(x.target_margin_percent||0)/100;const p=f+m<1?cost/(1-f-m):0;return '<div class="saved-row"><div><strong>'+esc(x.product_name)+'</strong><small>'+x.batch_quantity+' unidad(es) · Recomendado: '+money(p)+'</small></div><div class="saved-actions"><button class="secondary" data-edit="'+x.id+'">Editar</button><button class="danger" data-delete="'+x.id+'">Eliminar</button></div></div>';}).join(""):'<div class="empty">Tus cálculos guardados aparecerán aquí.</div>';
+ $("savedList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=saved.find(v=>v.id===b.dataset.edit);if(x){fillForm(x);window.scrollTo({top:0,behavior:"smooth"});}});
+ $("savedList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>removeSaved(b.dataset.delete));
+}
+async function removeSaved(id){const x=saved.find(v=>v.id===id);if(!x||!confirm('¿Eliminar el cálculo de "'+x.product_name+'"?'))return;const {error}=await db.from("rtro_price_calculations").delete().eq("id",id);if(error){flash("No se pudo eliminar el cálculo.");return;}if(currentId===id)reset();await loadSaved();}
+async function verify(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){$("login").classList.remove("hidden");$("shell").classList.add("hidden");return;}
+ user=session.user;
+ const [{data:admin},{data:perm}]=await Promise.all([db.from("rtro_admins").select("user_id").eq("user_id",user.id).maybeSingle(),db.from("rtro_user_permissions").select("permissions,is_active").eq("user_id",user.id).maybeSingle()]);
+ const allowed=!!admin||!!(perm&&perm.is_active&&perm.permissions?.pricing);
+ if(!allowed){$("login").classList.remove("hidden");$("shell").classList.add("hidden");$("loginMsg").textContent="Tu cuenta no tiene permiso para usar el cálculo de precios.";return;}
+ $("login").classList.add("hidden");$("shell").classList.remove("hidden");$("userLabel").textContent=user.email||"";await loadSaved();calculate();
+}
+$("loginForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent="No se pudo iniciar sesión. Revisa tus datos.";return;}verify();};
+$("addCost").onclick=()=>addCost({description:"",amount:0,operation:"add",scope:"unit"});
+$("saveCalc").onclick=save;$("newCalc").onclick=reset;$("resetCalc").onclick=reset;
+["quantity","currentPrice","margin","fees"].forEach(id=>$(id).addEventListener("input",calculate));
+$("productName").addEventListener("input",()=>{if(currentId)flash("Hay cambios sin guardar.");});
+verify();
+})();
+</script>
+</body></html>
