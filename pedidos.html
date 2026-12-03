@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos | R-TRO</title>
+<style>
+:root{--o:#f36b21;--line:#e7e7e7;--muted:#777}*{box-sizing:border-box}body{margin:0;background:#f6f6f4;color:#111;font-family:Arial,sans-serif}a{color:inherit;text-decoration:none}header{background:#111;color:#fff;padding:19px 6vw;display:flex;justify-content:space-between;align-items:center;gap:14px}.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo b{color:var(--o)}header nav{display:flex;gap:18px;font-size:12px}.wrap{max-width:1050px;margin:38px auto;padding:0 20px}.panel{background:#fff;border:1px solid var(--line);padding:25px;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--o);font-weight:bold}h1{font-size:34px;margin:10px 0}h2{font-size:20px;margin:0 0 12px}.muted{font-size:13px;line-height:1.7;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-size:11px;font-weight:bold;color:#444}input,select{padding:12px;border:1px solid #d6d6d6;border-radius:0;font:inherit;width:100%}button{border:0;background:#111;color:#fff;padding:12px 16px;font-size:12px;font-weight:bold;cursor:pointer}button.secondary{background:#eee;color:#111}.actions,.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:15px}.msg{background:#fff1e8;color:#753a16;padding:12px;margin-top:13px;font-size:13px}.hidden{display:none!important}.order-card{border:1px solid var(--line);margin:12px 0;background:#fff}.order-card>summary{list-style:none;cursor:pointer;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.order-card>summary::-webkit-details-marker{display:none}.order-card>summary strong{display:block;font-size:14px}.order-card>summary small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.order-status{font-size:10px;font-weight:bold;letter-spacing:1px;padding:7px 9px;background:#f1f1ef;white-space:nowrap}.order-status.pendiente{background:#fff1e8;color:#87431c}.order-status.confirmado{background:#e8f3eb;color:#28633b}.order-status.cancelado{background:#f8eaea;color:#8a2222}.order-detail{border-top:1px solid var(--line);padding:17px}.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.order-info{background:#f8f8f6;padding:12px;min-width:0}.order-info b{display:block;font-size:10px;color:#777;letter-spacing:1px;margin-bottom:6px}.order-info span{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.order-items{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}.order-items td{padding:10px 4px;border-bottom:1px solid var(--line)}.order-items td:last-child{text-align:right;font-weight:bold}.order-total{display:flex;justify-content:space-between;padding:8px 0;font-size:13px}.order-total.grand{font-size:16px;font-weight:bold;border-top:1px solid #111;margin-top:5px;padding-top:13px}.status-control{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:16px}.status-control select{max-width:220px}.empty{padding:22px 0;color:var(--muted);font-size:13px}.count{font-size:12px;color:var(--muted)}@media(max-width:600px){.panel{padding:18px}.fields,.order-grid{grid-template-columns:1fr}.full{grid-column:auto}.order-card>summary{align-items:flex-start;flex-direction:column}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">R<b>-</b>TRO</a><nav><a href="admin.html">Administración</a><a href="tienda.html">Tienda</a></nav></header>
+<main class="wrap">
+<section id="login" class="panel"><span class="eyebrow">ÁREA PRIVADA</span><h1>Pedidos</h1><p class="muted">Inicia sesión con la cuenta autorizada de R-TRO para consultar y gestionar los pedidos recibidos.</p><form id="loginForm"><div class="fields"><div class="field full"><label>CORREO</label><input id="email" type="email" autocomplete="username" required></div><div class="field full"><label>CONTRASEÑA</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="actions"><button>Iniciar sesión</button></div></form><div id="loginMsg" class="msg hidden"></div></section>
+<section id="app" class="hidden">
+<div class="panel"><span class="eyebrow">GESTIÓN DE VENTAS</span><h1>Pedidos recibidos</h1><p class="muted">Consulta los datos del cliente, productos, tallas, cantidades y dirección de entrega. Los pedidos nuevos aparecerán automáticamente mientras esta página esté abierta.</p><div class="toolbar"><button id="refresh" class="secondary">Actualizar pedidos</button><button id="logout" class="secondary">Cerrar sesión</button><span id="connection" class="count">Conectando…</span></div><p id="summary" class="count"></p><div id="orders" class="empty">Cargando pedidos…</div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+(()=>{
+const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY),$=id=>document.getElementById(id);let orders=[],channel=null;
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>"Q"+Number(v||0).toFixed(2);
+const date=v=>new Date(v).toLocaleString("es-GT",{dateStyle:"medium",timeStyle:"short"});
+const notify=(id,msg)=>{$(id).textContent=msg;$(id).classList.remove("hidden")};
+async function verify(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}
+ const {data,error}=await db.from("rtro_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+ if(error||!data){await db.auth.signOut();$("login").classList.remove("hidden");$("app").classList.add("hidden");notify("loginMsg","Esta cuenta no está autorizada como administradora de R-TRO.");return}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");await loadOrders();subscribe();
+}
+async function loadOrders(){
+ const {data,error}=await db.from("rtro_orders").select("*").order("created_at",{ascending:false});
+ if(error){$("orders").textContent="No se pudieron cargar los pedidos. Verifica tu conexión.";return}
+ orders=data||[];const pending=orders.filter(o=>o.status==="pendiente").length;
+ $("summary").textContent=orders.length+" pedido(s) registrados · "+pending+" pendiente(s)";
+ $("orders").innerHTML=orders.length?orders.map(o=>{
+ const items=Array.isArray(o.items)?o.items:[];
+ return '<details class="order-card"><summary><div><strong>'+esc(o.order_code)+' · '+esc(o.customer_name)+'</strong><small>'+esc(date(o.created_at))+' · '+items.length+' producto(s) · '+money(o.total)+'</small></div><span class="order-status '+esc(o.status)+'">'+esc(String(o.status).toUpperCase())+'</span></summary><div class="order-detail"><div class="order-grid"><div class="order-info"><b>CLIENTE</b><span>'+esc(o.customer_name)+'</span></div><div class="order-info"><b>TELÉFONO</b><span><a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></span></div><div class="order-info"><b>CORREO</b><span>'+(o.email?'<a href="mailto:'+esc(o.email)+'">'+esc(o.email)+'</a>':"No proporcionado")+'</span></div><div class="order-info"><b>UBICACIÓN</b><span>'+esc(o.municipality)+', '+esc(o.department)+'</span></div><div class="order-info"><b>DIRECCIÓN DE ENTREGA</b><span>'+esc(o.address)+'</span></div><div class="order-info"><b>REFERENCIA</b><span>'+esc(o.reference||"No proporcionada")+'</span></div><div class="order-info" style="grid-column:1/-1"><b>INDICACIONES ADICIONALES</b><span>'+esc(o.notes||"Sin indicaciones")+'</span></div></div><h3 style="font-size:14px;margin:18px 0 8px">Productos del pedido</h3><table class="order-items"><tbody>'+items.map(i=>'<tr><td><strong>'+esc(i.name)+'</strong><br><small>'+(i.size?'Talla '+esc(i.size)+' · ':"")+'Cantidad: '+Number(i.qty||0)+'</small></td><td>'+money(i.line_total??(Number(i.price||0)*Number(i.qty||0)))+'</td></tr>').join("")+'</tbody></table><div class="order-total"><span>Subtotal</span><strong>'+money(o.subtotal)+'</strong></div><div class="order-total"><span>Envío</span><strong>'+money(o.shipping)+'</strong></div><div class="order-total grand"><span>Total del pedido</span><strong>'+money(o.total)+'</strong></div><div class="status-control"><div class="field"><label>ESTADO DEL PEDIDO</label><select data-status="'+esc(o.id)+'"><option value="pendiente" '+(o.status==="pendiente"?"selected":"")+'>Pendiente</option><option value="confirmado" '+(o.status==="confirmado"?"selected":"")+'>Confirmado</option><option value="cancelado" '+(o.status==="cancelado"?"selected":"")+'>Cancelado</option></select></div><button type="button" data-save="'+esc(o.id)+'">Guardar estado</button><button type="button" class="secondary" data-copy="'+esc(o.id)+'">Copiar resumen</button></div></div></details>';
+ }).join(""):'<div class="empty">Todavía no has recibido pedidos.</div>';
+ $("orders").querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>saveStatus(b.dataset.save));
+ $("orders").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyOrder(b.dataset.copy));
+}
+async function saveStatus(id){
+ const field=$("orders").querySelector('[data-status="'+id+'"]');if(!field)return;
+ const {error}=await db.from("rtro_orders").update({status:field.value}).eq("id",id);
+ if(error){alert("No se pudo actualizar el estado del pedido.");return}
+ await loadOrders();
+}
+async function copyOrder(id){
+ const o=orders.find(x=>x.id===id);if(!o)return;
+ const items=(o.items||[]).map(i=>"- "+i.name+(i.size?" / Talla "+i.size:"")+" / Cantidad: "+i.qty+" / "+money(i.line_total??(Number(i.price||0)*Number(i.qty||0)))).join("\n");
+ const summary=["PEDIDO R-TRO: "+o.order_code,"Cliente: "+o.customer_name,"Teléfono: "+o.phone,"Correo: "+(o.email||"No proporcionado"),"Entrega: "+o.address+", "+o.municipality+", "+o.department,"Referencia: "+(o.reference||"No proporcionada"),"Indicaciones: "+(o.notes||"Ninguna"),"PRODUCTOS:",items,"Subtotal: "+money(o.subtotal),"Envío: "+money(o.shipping),"TOTAL: "+money(o.total)].join("\n");
+ try{await navigator.clipboard.writeText(summary);alert("Resumen del pedido copiado.")}catch{alert("No se pudo copiar el resumen desde este navegador.")}
+}
+function subscribe(){
+ if(channel)return;
+ channel=db.channel("rtro-orders-admin-page")
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"rtro_orders"},()=>{loadOrders();$("connection").textContent="Nuevo pedido recibido en tiempo real"})
+ .on("postgres_changes",{event:"UPDATE",schema:"public",table:"rtro_orders"},()=>loadOrders())
+ .subscribe(status=>{$("connection").textContent=status==="SUBSCRIBED"?"Recepción en tiempo real activa":status==="CHANNEL_ERROR"?"Sin conexión en tiempo real":"Conectando…"});
+}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMsg").classList.add("hidden");const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){notify("loginMsg","No se pudo iniciar sesión. Revisa tus datos.");return}verify()});
+$("logout").onclick=async()=>{if(channel)await db.removeChannel(channel);channel=null;await db.auth.signOut();verify()};
+$("refresh").onclick=loadOrders;
+verify();
+})();
+</script>
+</body></html>
