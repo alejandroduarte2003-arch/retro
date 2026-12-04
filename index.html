@@ -318,6 +318,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
   .pie-links{gap:14px 22px}
   .cierre-sol{padding:60px 20px 40px}
 }
+ .hero-visual .site-hero-photo{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:24px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.16)}.hero-visual.has-site-photo svg{opacity:0}.hero-visual.has-site-photo .site-hero-photo{display:block}
 </style>
 </head>
 <body>
@@ -370,7 +371,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
         <span class="linea" style="--i:3"><span class="nar">propósito</span></span>
         <span class="linea" style="--i:4"><span>real.</span></span>
       </h1>
-      <p class="lead entrada" style="--d:1s">R-TRO se pronuncia RETRO: una marca de ropa y accesorios con esencia retro, estilo actual y un propósito que va más allá de vestir. Crecemos junto a una comunidad que cuida a los seres vivos que más nos necesitan.</p>
+      <p class="lead entrada" data-site-text="home_hero_lead" style="--d:1s">R-TRO se pronuncia RETRO: una marca de ropa y accesorios con esencia retro, estilo actual y un propósito que va más allá de vestir. Crecemos junto a una comunidad que cuida a los seres vivos que más nos necesitan.</p>
       <div class="botones entrada" style="--d:1.2s">
         <a class="btn negro" href="tienda.html">Explorar colección</a>
         
@@ -378,7 +379,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
     </div>
     <div class="hero-visual" data-parallax="-0.12" aria-hidden="true">
       <div class="anillo"></div>
-      <svg viewBox="0 0 1000 1000">
+      <img class="site-hero-photo" data-site-image="home_hero_image" alt="Colección R-TRO"><svg viewBox="0 0 1000 1000">
         <g clip-path="url(#recorte)" fill="currentColor">
           <rect class="franja" style="--i:0" x="0" y="0" width="1000" height="205"/>
           <rect class="franja" style="--i:1" x="0" y="275" width="1000" height="200"/>
@@ -403,7 +404,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
     <div class="cab">
       <div class="rv">
         <span class="etiqueta">COLECCIÓN</span>
-        <h2 class="titulo">Conoce nuestros <em>productos</em></h2>
+        <h2 class="titulo" data-site-text="home_products_title">Conoce nuestros productos</h2>
       </div>
       <div class="flechas rv" style="--d:.15s">
         <button type="button" aria-label="Anterior" data-target="pista-prod" data-dir="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -413,7 +414,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
 
     <!-- Imagen grande: cambia img/banner.jpg por tu imagen -->
     <div class="banner rv zoom">
-      <img src="img/banner.jpg" alt="Colección RETRO" onerror="this.parentNode.classList.add('sinimg');this.remove()">
+      <img src="img/banner.jpg" data-site-image="home_products_image" alt="Colección RETRO" onerror="this.parentNode.classList.add('sinimg');this.remove()">
       <svg class="ph" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg>
     </div>
     <div class="banner-pie rv">
@@ -494,16 +495,16 @@ h2.titulo.reco-t{color:var(--morado-osc)}
   <div class="contenedor comunidad-grid">
     <!-- Cambia logo3.jpeg por tu ilustración del perrito y el sol -->
     <div class="foto rv izq">
-      <img src="logo3.jpeg" alt="Perrito y el sol de RETRO" onerror="this.parentNode.classList.add('sinimg');this.remove()">
+      <img src="logo3.jpeg" data-site-image="home_community_image" alt="Perrito y el sol de RETRO" onerror="this.parentNode.classList.add('sinimg');this.remove()">
       <svg class="ph" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg>
     </div>
     <div class="rv der">
       <span class="etiqueta">COMUNIDAD RETRO</span>
-      <h2 class="titulo">Ayudamos a los <em>animalitos</em></h2>
+      <h2 class="titulo" data-site-text="home_community_title">Ayudamos a los animalitos</h2>
       <div class="camino rv" aria-hidden="true">
         <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i>
       </div>
-      <p class="texto">RETRO ya encontró una granja donde ayudará a los animales. Súmate como voluntario y forma parte de esta comunidad.</p>
+      <p class="texto" data-site-text="home_community_text">RETRO ya encontró una granja donde ayudará a los animales. Súmate como voluntario y forma parte de esta comunidad.</p>
       <div style="margin-top:32px"><a class="btn negro" href="voluntariado.html">Quiero ayudar</a></div>
     </div>
   </div>
@@ -785,5 +786,6 @@ seguro("sol que cae", () => {
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="site-content.js"></script>
 </body>
 </html>
