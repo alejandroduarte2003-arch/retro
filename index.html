@@ -558,6 +558,9 @@ for(let n = 1; n <= 10; n++){
     '<img src="img/cliente' + n + '.jpg" data-site-image="home_client_' + n + '" alt="Cliente ' + n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div></div>';
 }
 document.getElementById('pista-cli').innerHTML = htmlCli;
+function aplicarFotosClientes(values){if(!values)return;for(let n=1;n<=10;n++){const img=document.querySelector('[data-site-image="home_client_'+n+'"]');if(img&&values["home_client_"+n])img.src=values["home_client_"+n]}}
+document.addEventListener("rtro:site-content-loaded",event=>aplicarFotosClientes(event.detail));
+if(window.RTRO_SITE_CONTENT)aplicarFotosClientes(window.RTRO_SITE_CONTENT);
 
 /* ---------- Menú de celular ---------- */
 {const b=document.getElementById('menuBtn'),n=document.getElementById('nav');
