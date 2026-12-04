@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 /* R-TRO · sistema visual global */
 :root{--rtro-radius:12px;--rtro-font:Inter,"Segoe UI",Arial,Helvetica,sans-serif}
 html,body{font-family:var(--rtro-font)!important;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
