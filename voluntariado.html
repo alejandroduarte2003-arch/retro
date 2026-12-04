@@ -237,12 +237,8 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
   <div class="w">
     <div>
       <span class="etq entra" style="--d:.1s">VOLUNTARIADO RETRO</span>
-      <h1>
-        <span class="linea" style="--i:1"><span>También</span></span>
-        <span class="linea" style="--i:2"><span>cuidamos a los</span></span>
-        <span class="linea" style="--i:3"><span class="nar">animalitos.</span></span>
-      </h1>
-      <p class="lead entra" style="--d:1s">Detrás de cada prenda hay algo más grande: ayudar a los animalitos que más lo necesitan. Súmate como voluntario y sé parte del cambio.</p>
+      <h1 data-site-text="community_page_title">También cuidamos a los animalitos.</h1>
+      <p class="lead entra" data-site-text="community_page_text" style="--d:1s">Detrás de cada prenda hay algo más grande: ayudar a los animalitos que más lo necesitan. Súmate como voluntario y sé parte del cambio.</p>
       <div class="acc entra" style="--d:1.2s">
         <a class="btn negro" href="#contacto">Quiero ser voluntario</a>
         <a class="btn borde" href="#aliados">Conoce la granja</a>
@@ -251,7 +247,7 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
     <div class="marco rv zoom" data-par="-0.08">
       <div class="anillo"></div>
       <!-- Prueba logo3.jpeg y, si no existe, otros nombres comunes. Si aún no se ve, escribe aquí el nombre real de tu imagen. -->
-      <div class="media flota"><img src="logo3.jpeg" data-alt="perrito.jpg,perrito.jpeg,perrito.png,img/perrito.jpg" alt="Voluntariado RETRO" onerror="var l=(this.dataset.alt||'').split(',').filter(Boolean);if(l.length){this.dataset.alt=l.slice(1).join(',');this.src=l[0]}else{this.parentNode.classList.add('sinimg');this.remove()}"></div>
+      <div class="media flota"><img data-site-image="community_page_image" src="logo3.jpeg" data-alt="perrito.jpg,perrito.jpeg,perrito.png,img/perrito.jpg" alt="Voluntariado RETRO" onerror="var l=(this.dataset.alt||'').split(',').filter(Boolean);if(l.length){this.dataset.alt=l.slice(1).join(',');this.src=l[0]}else{this.parentNode.classList.add('sinimg');this.remove()}"></div>
     </div>
   </div>
 </section>
@@ -447,5 +443,6 @@ const TEL="50253359489",MSJ="Hola, quiero aportar al voluntariado de RETRO";
 document.getElementById("telTexto").textContent=`+${TEL.slice(0,3)} ${TEL.slice(3,7)} ${TEL.slice(7)}`;
 document.getElementById("wa").href=`https://wa.me/${TEL}?text=${encodeURIComponent(MSJ)}`;
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="site-content.js"></script>
 </body>
 </html>
