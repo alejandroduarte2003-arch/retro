@@ -9,13 +9,13 @@
 #retroSaveFx svg{width:92px;height:92px;overflow:visible}
 #retroSaveFx .sun{fill:#f36b21;transform-origin:50% 82%;transform:translateY(34px) scale(.65);opacity:0}
 #retroSaveFx.active .sun{animation:retroSunRise .55s cubic-bezier(.2,.8,.2,1) forwards}
-#retroSaveFx .ray{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:18 30;stroke-dashoffset:30;opacity:0}
-#retroSaveFx.active .ray{animation:retroRayMove .58s ease-out .35s forwards}
+#retroSaveFx .ray{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:78;stroke-dashoffset:78;opacity:0}
+#retroSaveFx.active .ray{animation:retroRayMove .68s linear .35s forwards}
 #retroSaveFx .check{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34;stroke-dashoffset:34}
-#retroSaveFx.active .check{animation:retroCheck .38s ease-out .86s forwards}
+#retroSaveFx.active .check{animation:retroCheck .38s ease-out 1.08s forwards}
 #retroSaveFx .fx-label{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#222}
 @keyframes retroSunRise{to{transform:translateY(0) scale(1);opacity:1}}
-@keyframes retroRayMove{0%{stroke-dashoffset:30;opacity:0;transform:translateX(-7px)}35%{opacity:1}100%{stroke-dashoffset:0;opacity:1;transform:translateX(7px)}}
+@keyframes retroRayMove{0%{stroke-dashoffset:78;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes retroCheck{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#retroSaveFx.active .sun,#retroSaveFx.active .ray,#retroSaveFx.active .check{animation-duration:.01ms;animation-delay:0ms}}
 </style>  <link rel="stylesheet" href="retro-design.css">
@@ -56,7 +56,7 @@ imageKeys.forEach(key=>$("file_"+key).addEventListener("change",()=>{const f=$("
 $("reload").onclick=()=>{if(confirm("¿Descartar los cambios que todavía no has guardado?"))load()};
 $("save").onclick=async()=>{const btn=$("save");btn.disabled=true;status("saveMsg","Guardando cambios…");try{const updates=[];for(const key of imageKeys){const file=$("file_"+key).files[0];if(!file)continue;const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path="site-content/"+key+"-"+crypto.randomUUID()+"."+ext;const {error}=await db.storage.from("rtro-product-images").upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});if(error)throw error;const {data}=db.storage.from("rtro-product-images").getPublicUrl(path);updates.push({content_key:key,content_value:data.publicUrl,updated_at:new Date().toISOString(),updated_by:user.id})}document.querySelectorAll("[data-text-key]").forEach(el=>updates.push({content_key:el.dataset.textKey,content_value:el.value.trim(),updated_at:new Date().toISOString(),updated_by:user.id}));if(updates.length){const {error}=await db.from("rtro_site_content").upsert(updates,{onConflict:"content_key"});if(error)throw error}status("saveMsg","Cambios guardados. La página comercial ya puede mostrar el contenido actualizado.");window.retroSaveAnimation?.();await load()}catch(e){console.error(e);status("saveMsg","No se pudieron guardar todos los cambios. Revisa tu conexión e inténtalo otra vez.")}finally{btn.disabled=false}};
 document.querySelectorAll("[data-page-target]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-page-target]").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll("[data-page-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.pagePanel!==btn.dataset.pageTarget))}));verify()})();
-</script><div id="retroSaveFx" aria-hidden="true"><div class="fx-card"><svg viewBox="0 0 100 100" role="img" aria-label="Guardado"><circle class="sun" cx="50" cy="50" r="39"/><path class="ray" d="M31 39H69M31 50H69M31 61H69"/><path class="check" d="M30 52L44 66L72 36"/></svg><span class="fx-label">GUARDADO</span></div></div>
+</script><div id="retroSaveFx" aria-hidden="true"><div class="fx-card"><svg viewBox="0 0 100 100" role="img" aria-label="Guardado"><circle class="sun" cx="50" cy="50" r="39"/><path class="ray" d="M11 39H89M11 50H89M11 61H89"/><path class="check" d="M30 52L44 66L72 36"/></svg><span class="fx-label">GUARDADO</span></div></div>
 <script>
-(()=>{let timer;window.retroSaveAnimation=()=>{const el=document.getElementById("retroSaveFx");if(!el)return;clearTimeout(timer);el.classList.remove("active");void el.offsetWidth;el.classList.add("active");timer=setTimeout(()=>el.classList.remove("active"),1550)};})();
+(()=>{let timer;window.retroSaveAnimation=()=>{const el=document.getElementById("retroSaveFx");if(!el)return;clearTimeout(timer);el.classList.remove("active");void el.offsetWidth;el.classList.add("active");timer=setTimeout(()=>el.classList.remove("active"),1800)};})();
 </script></body></html>
