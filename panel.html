@@ -16,13 +16,13 @@
 #retroSaveFx svg{width:92px;height:92px;overflow:visible}
 #retroSaveFx .sun{fill:#f36b21;transform-origin:50% 82%;transform:translateY(34px) scale(.65);opacity:0}
 #retroSaveFx.active .sun{animation:retroSunRise .55s cubic-bezier(.2,.8,.2,1) forwards}
-#retroSaveFx .ray{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:18 30;stroke-dashoffset:30;opacity:0}
-#retroSaveFx.active .ray{animation:retroRayMove .58s ease-out .35s forwards}
+#retroSaveFx .ray{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:78;stroke-dashoffset:78;opacity:0}
+#retroSaveFx.active .ray{animation:retroRayMove .68s linear .35s forwards}
 #retroSaveFx .check{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34;stroke-dashoffset:34}
-#retroSaveFx.active .check{animation:retroCheck .38s ease-out .86s forwards}
+#retroSaveFx.active .check{animation:retroCheck .38s ease-out 1.08s forwards}
 #retroSaveFx .fx-label{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#222}
 @keyframes retroSunRise{to{transform:translateY(0) scale(1);opacity:1}}
-@keyframes retroRayMove{0%{stroke-dashoffset:30;opacity:0;transform:translateX(-7px)}35%{opacity:1}100%{stroke-dashoffset:0;opacity:1;transform:translateX(7px)}}
+@keyframes retroRayMove{0%{stroke-dashoffset:78;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 @keyframes retroCheck{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#retroSaveFx.active .sun,#retroSaveFx.active .ray,#retroSaveFx.active .check{animation-duration:.01ms;animation-delay:0ms}}
 </style>
@@ -88,7 +88,7 @@ async function editUser(p){const selected=MODULES.filter(([k])=>p.permissions?.[
 async function toggleUser(id,active){if(!confirm(active?"¿Desactivar este usuario? Ya no podrá entrar al panel.":"¿Activar este usuario nuevamente?"))return;const {error}=await db.from("rtro_user_permissions").update({is_active:!active,updated_at:new Date().toISOString()}).eq("user_id",id);if(error){alert("No se pudo actualizar el usuario.");return}loadUsers();}
 $("createUser").onclick=async()=>{if(!isAdmin){msg("createMsg","Solo el administrador principal puede crear usuarios.");return}const display_name=$("newName").value.trim(),email=$("newEmail").value.trim(),perms={};$("newPermissions").querySelectorAll("input").forEach(c=>perms[c.value]=c.checked);if(!display_name||!email){msg("createMsg","Completa el nombre y correo del usuario.");return}msg("createMsg","Creando cuenta…");const {data:{session}}=await db.auth.getSession();const {data,error}=await db.functions.invoke("rtro-create-user",{body:{display_name,email,permissions:perms},headers:{Authorization:"Bearer "+session.access_token}});if(error||data?.error){msg("createMsg",data?.error||"No se pudo crear la cuenta. Verifica que el servicio de usuarios esté configurado.");return}$("newName").value="";$("newEmail").value="";renderPermissionInputs();msg("createMsg","Invitación enviada correctamente. El usuario debe revisar su correo para activar la cuenta.");loadUsers();};
 verify();
-})();</script><div id="retroSaveFx" aria-hidden="true"><div class="fx-card"><svg viewBox="0 0 100 100" role="img" aria-label="Guardado"><circle class="sun" cx="50" cy="50" r="39"/><path class="ray" d="M31 39H69M31 50H69M31 61H69"/><path class="check" d="M30 52L44 66L72 36"/></svg><span class="fx-label">GUARDADO</span></div></div>
+})();</script><div id="retroSaveFx" aria-hidden="true"><div class="fx-card"><svg viewBox="0 0 100 100" role="img" aria-label="Guardado"><circle class="sun" cx="50" cy="50" r="39"/><path class="ray" d="M11 39H89M11 50H89M11 61H89"/><path class="check" d="M30 52L44 66L72 36"/></svg><span class="fx-label">GUARDADO</span></div></div>
 <script>
-(()=>{let timer;window.retroSaveAnimation=()=>{const el=document.getElementById("retroSaveFx");if(!el)return;clearTimeout(timer);el.classList.remove("active");void el.offsetWidth;el.classList.add("active");timer=setTimeout(()=>el.classList.remove("active"),1550)};})();
+(()=>{let timer;window.retroSaveAnimation=()=>{const el=document.getElementById("retroSaveFx");if(!el)return;clearTimeout(timer);el.classList.remove("active");void el.offsetWidth;el.classList.add("active");timer=setTimeout(()=>el.classList.remove("active"),1800)};})();
 </script></body></html>
