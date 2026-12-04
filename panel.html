@@ -17,12 +17,13 @@
 #retroSaveFx .sun{fill:#f36b21;transform-origin:50% 82%;transform:translateY(34px) scale(.65);opacity:0}
 #retroSaveFx.active .sun{animation:retroSunRise .55s cubic-bezier(.2,.8,.2,1) forwards}
 #retroSaveFx .ray{stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:78;stroke-dashoffset:78;opacity:0}
-#retroSaveFx.active .ray{animation:retroRayMove .68s linear .35s forwards}
+#retroSaveFx.active .ray{animation:retroRayMove .68s linear .35s forwards,retroRayFold .22s ease-in .99s forwards}
 #retroSaveFx .check{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34;stroke-dashoffset:34}
-#retroSaveFx.active .check{animation:retroCheck .38s ease-out 1.08s forwards}
+#retroSaveFx.active .check{animation:retroCheck .42s cubic-bezier(.2,.8,.2,1) 1.02s forwards}
 #retroSaveFx .fx-label{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#222}
 @keyframes retroSunRise{to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes retroRayMove{0%{stroke-dashoffset:78;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes retroRayFold{to{transform:scaleX(0);transform-origin:50% 50%;opacity:0}}
 @keyframes retroCheck{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#retroSaveFx.active .sun,#retroSaveFx.active .ray,#retroSaveFx.active .check{animation-duration:.01ms;animation-delay:0ms}}
 </style>
