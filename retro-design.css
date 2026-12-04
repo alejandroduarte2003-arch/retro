@@ -1,0 +1,10 @@
+/* R-TRO · sistema visual global */
+:root{--rtro-radius:12px;--rtro-font:Inter,"Segoe UI",Arial,Helvetica,sans-serif}
+html,body{font-family:var(--rtro-font)!important;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:var(--rtro-font)!important}
+button,.btn,.cart-btn,.view-btn,.confirm,.filters a,.inicio-link,.menu-btn,.nav button,.shortcut,.tab,.actions button,.sticky button,.page-tabs button,.order-status-control button{border-radius:var(--rtro-radius)!important}
+input,select,textarea{border-radius:10px!important}
+.card,.surface,.panel,.login-wrap,.drawer,.note{border-radius:16px}
+button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(243,107,33,.35);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
