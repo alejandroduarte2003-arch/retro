@@ -555,7 +555,7 @@ document.getElementById('pista-prod').innerHTML = PRODUCTOS.map(function(x,k){
 let htmlCli = '';
 for(let n = 1; n <= 10; n++){
   htmlCli += '<div class="cliente rv" style="--d:' + (Math.min(n-1,5)*0.08) + 's"><div class="caja-img">' +
-    '<img src="img/cliente' + n + '.jpg" alt="Cliente ' + n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div></div>';
+    '<img src="img/cliente' + n + '.jpg" data-site-image="home_client_' + n + '" alt="Cliente ' + n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div></div>';
 }
 document.getElementById('pista-cli').innerHTML = htmlCli;
 
