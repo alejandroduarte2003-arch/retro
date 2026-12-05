@@ -123,8 +123,8 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 .ph{display:none;width:38%;color:#d4d4d4}
 .sinimg .ph{display:block}
 
-.banner{position:relative;aspect-ratio:21/9;overflow:hidden;border-radius:20px;background:var(--gris);margin-bottom:22px;display:grid;place-items:center}
-.banner img{position:absolute;inset:0;width:100%;height:100%;padding:10px;object-fit:contain;object-position:center}
+.banner{position:relative;width:100%;height:auto;aspect-ratio:auto;overflow:visible;border-radius:0;background:transparent;margin-bottom:22px;display:block}
+.banner img{position:relative;inset:auto;display:block;width:100%;height:auto;max-height:560px;margin:0 auto;padding:0;object-fit:contain;object-position:center;border-radius:16px}
 .banner .ph{width:16%}
 .banner-pie{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:64px}
 .banner-pie strong{display:block;font-size:20px;margin-bottom:4px}
@@ -159,11 +159,11 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 /* ========== RESEÑAS ========== */
 .resenas-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:stretch}
 .col{display:grid;gap:24px}
-.resena{border:1px solid #000;border-radius:18px;padding:30px;background:#fff}
-.resena:hover{box-shadow:8px 8px 0 var(--naranja);translate:-4px -4px}
-.estrellas{color:var(--naranja);letter-spacing:3px;margin-bottom:14px}
-.resena p{line-height:1.7;color:#333}
-.resena .nom{margin-top:18px;font-weight:700;font-size:14px}
+.resena{border:0;border-radius:0;padding:0;background:transparent;overflow:hidden;aspect-ratio:4/5;display:none}
+.resena.imagen-lista{display:block}
+.resena img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;margin:0;border:0;border-radius:16px;transition:transform .45s ease}
+.resena:hover img{transform:scale(1.035)}
+.estrellas,.resena p,.resena .nom{display:none}
 .centro{display:grid;place-items:center;text-align:center;padding:20px}
 .centro svg{width:90px;height:90px;color:var(--naranja);margin:0 auto 20px;display:block}
 .centro strong{font-size:26px;line-height:1.2;display:block}
@@ -222,7 +222,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
   .hero-visual{max-width:340px;margin:20px auto 0}
   .resenas-grid{grid-template-columns:1fr}
   .centro{order:-1}
-  .banner{aspect-ratio:4/3}
+  .banner{aspect-ratio:auto}
 }
 @media (max-width:820px){
   .riel{width:38px;right:6px}
@@ -436,16 +436,8 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
     <div class="resenas-grid">
       <div class="col">
         <!-- EDITA el texto y el nombre de cada reseña -->
-        <article class="resena rv izq"><img data-site-image="home_review_1" alt="Fotografía de la reseña 1" loading="lazy" style="display:none;width:100%;max-height:190px;object-fit:cover;margin:0 0 14px;border:1px solid #e8e8e5" onload="this.style.display='block'">
-          <div class="estrellas">★★★★★</div>
-          <p>Aquí va la reseña de tu cliente.</p>
-          <div class="nom">Nombre del cliente</div>
-        </article>
-        <article class="resena rv izq" style="--d:.15s"><img data-site-image="home_review_2" alt="Fotografía de la reseña 2" loading="lazy" style="display:none;width:100%;max-height:190px;object-fit:cover;margin:0 0 14px;border:1px solid #e8e8e5" onload="this.style.display='block'">
-          <div class="estrellas">★★★★★</div>
-          <p>Aquí va la reseña de tu cliente.</p>
-          <div class="nom">Nombre del cliente</div>
-        </article>
+        <article class="resena imagen-lista rv izq"><img data-site-image="home_review_1" alt="Fotografía de reseña 1" loading="lazy"></article>
+        <article class="resena imagen-lista rv izq" style="--d:.15s"><img data-site-image="home_review_2" alt="Fotografía de reseña 2" loading="lazy"></article>
       </div>
       <div class="centro rv zoom">
         <div>
@@ -454,16 +446,8 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
         </div>
       </div>
       <div class="col">
-        <article class="resena rv der"><img data-site-image="home_review_3" alt="Fotografía de la reseña 3" loading="lazy" style="display:none;width:100%;max-height:190px;object-fit:cover;margin:0 0 14px;border:1px solid #e8e8e5" onload="this.style.display='block'">
-          <div class="estrellas">★★★★★</div>
-          <p>Aquí va la reseña de tu cliente.</p>
-          <div class="nom">Nombre del cliente</div>
-        </article>
-        <article class="resena rv der" style="--d:.15s"><img data-site-image="home_review_4" alt="Fotografía de la reseña 4" loading="lazy" style="display:none;width:100%;max-height:190px;object-fit:cover;margin:0 0 14px;border:1px solid #e8e8e5" onload="this.style.display='block'">
-          <div class="estrellas">★★★★★</div>
-          <p>Aquí va la reseña de tu cliente.</p>
-          <div class="nom">Nombre del cliente</div>
-        </article>
+        <article class="resena imagen-lista rv der"><img data-site-image="home_review_3" alt="Fotografía de reseña 3" loading="lazy"></article>
+        <article class="resena imagen-lista rv der" style="--d:.15s"><img data-site-image="home_review_4" alt="Fotografía de reseña 4" loading="lazy"></article>
       </div>
     </div>
   </div>
