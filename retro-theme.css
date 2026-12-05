@@ -1,0 +1,23 @@
+/* R-TRO · lenguaje visual compartido entre páginas
+   Solo unifica estructura visual; no redefine keyframes ni clases de animación. */
+:root{--rtro-orange:#FF6A00;--rtro-ink:#090909;--rtro-muted:#666;--rtro-line:#e8e8e8;--rtro-soft:#f4f4f2;--rtro-radius:16px}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;color:var(--rtro-ink);background:#fff}
+:is(header,.header,.top,.checkout-header){background:rgba(255,255,255,.96)!important;color:var(--rtro-ink)!important;border-bottom:1px solid #111!important;box-shadow:0 5px 24px rgba(0,0,0,.035);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:is(.brand,.logo){color:var(--rtro-ink)!important;font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:800;letter-spacing:1px}
+:is(.nav,.site-nav) a{color:var(--rtro-ink);font-weight:700}
+:is(.nav,.site-nav) a:hover{color:var(--rtro-orange)}
+:is(.nav,.site-nav) a::after{background:var(--rtro-orange)}
+:is(.nav,.site-nav) a.activo{color:var(--rtro-orange)}
+:is(.cart-btn,.confirm,.submit,.add,.view-btn,.back,.btn.negro){background:var(--rtro-ink);color:#fff;border-color:var(--rtro-ink)}
+:is(.cart-btn,.confirm,.submit,.add,.view-btn,.back,.btn.negro):hover{background:var(--rtro-orange);border-color:var(--rtro-orange);color:#fff}
+:is(.eyebrow,.etiqueta,.etq,.info small,.price){color:var(--rtro-orange)}
+:is(.panel,.card,.drawer,.stage,.photo,.visual,.media){border-radius:var(--rtro-radius)}
+:is(input,select,textarea){font-family:inherit}
+:is(input,select,textarea):focus{border-color:var(--rtro-orange);outline-color:rgba(255,106,0,.25)}
+:is(footer,.note){background:#090909;color:#fff}
+@media(max-width:720px){:is(.nav,.site-nav){row-gap:10px}}
+/* Las reseñas usan la proporción original de cada fotografía, sin recorte. */
+.resenas-grid{align-items:start}
+.resena,.resena.imagen-lista{height:auto;min-height:0;aspect-ratio:auto;padding:0!important;align-self:start}
+.resena img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;border-radius:16px}
