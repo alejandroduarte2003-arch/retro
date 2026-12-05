@@ -331,6 +331,8 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="logo-grupo"><a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a><a class="inicio-link" href="index.html" aria-label="Ir al inicio" title="Ir al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></a></div>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
+<a href="index.html"${pag==='inicio'?' class="activo"':''}>Inicio</a>
+<a href="tienda.html"${pag==='tienda'?' class="activo"':''}>Tienda</a>
 <a href="voluntariado.html" class="nav-comunidad${pag==='comunidad'?' activo':''}">Comunidad Retro<span class="huellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
 <a href="nosotros.html"${pag==='nosotros'?' class="activo"':''}>Nosotros</a>
 </nav></header>`);
@@ -338,7 +340,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 document.body.insertAdjacentHTML('beforeend',`
 <section class="cierre-sol"><div class="destino" id="destino"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg></div>
 <p>RETRO</p>
- <div class="pie-links"><a href="index.html">Inicio</a><a href="voluntariado.html">Comunidad Retro</a><a href="nosotros.html">Nosotros</a></div>
+ <div class="pie-links"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a href="voluntariado.html">Comunidad RETRO</a><a href="nosotros.html">Nosotros</a></div>
 <div class="copy">© RETRO</div></section>`);
 
 document.addEventListener('click',e=>{

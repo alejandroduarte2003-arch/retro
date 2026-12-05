@@ -283,6 +283,8 @@ document.body.insertAdjacentHTML('afterbegin',`
 <a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
+<a href="index.html"${pag==='inicio'?' class="activo"':''}>Inicio</a>
+<a href="tienda.html"${pag==='tienda'?' class="activo"':''}>Tienda</a>
 <a href="tienda.html">Tienda</a>
 <a href="voluntariado.html" class="nav-comunidad${pag==='comunidad'?' activo':''}">Comunidad Retro<span class="huellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
 <a href="nosotros.html"${pag==='nosotros'?' class="activo"':''}>Nosotros</a>
@@ -291,7 +293,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 document.body.insertAdjacentHTML('beforeend',`
 <section class="cierre-sol"><div class="destino" id="destino"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg></div>
 <p>RETRO</p>
-<div class="pie-links"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a href="voluntariado.html">Comunidad Retro</a><a href="nosotros.html">Nosotros</a></div>
+<div class="pie-links"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a href="voluntariado.html">Comunidad RETRO</a><a href="nosotros.html">Nosotros</a></div>
 <div class="copy">© RETRO</div></section>`);
 
 /* ---------- Fondo difuminado para que cualquier imagen se vea bien ---------- */
