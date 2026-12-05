@@ -44,8 +44,6 @@ img{display:block;max-width:100%}
   background:var(--linea);transform:scaleX(0);transform-origin:left;transition:transform .35s ease
 }
 .nav a:hover::after,.nav a:focus-visible::after,.nav a.activo::after{transform:scaleX(1)}
-.nav a.reco{color:var(--morado)}
-.nav a.reco::after{background:var(--morado)}
 .nav .ext{font-size:11px;margin-left:2px;opacity:.6}
 
 /* Comunidad Retro: huellas */
@@ -84,9 +82,6 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 .btn.negro:hover{background:var(--naranja);border-color:var(--naranja);transform:translateY(-3px)}
 .btn.borde{background:transparent;color:#000}
 .btn.borde:hover{background:#000;color:#fff;transform:translateY(-3px)}
-.btn.morado{background:#fff;border-color:var(--morado);color:var(--morado)}
-.btn.morado:hover{background:#ede9fe;color:var(--morado);transform:translateY(-3px)}
-
 /* ========== ANIMACIÓN AL HACER SCROLL ========== */
 .js .rv{
   opacity:0;transform:translateY(46px);
@@ -122,7 +117,6 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 .marquee .track{position:relative;z-index:2;display:inline-flex;animation:marq 30s linear infinite}
 .marquee span{font-weight:700;font-size:20px;letter-spacing:4px;padding:0 26px}
 .marquee span:nth-child(even){color:var(--naranja)}
-.marquee span.m{color:var(--morado-osc)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ========== IMÁGENES ========== */
@@ -161,19 +155,6 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 .tarjeta .precio{color:var(--naranja);font-weight:700}
 .tarjeta.todo .caja-img{background:#000;color:#fff;font-weight:700;font-size:22px;text-align:center;padding:20px}
 .tarjeta.todo:hover .caja-img{background:var(--naranja)}
-
-/* ========== RECO VARIEDADES ========== */
-.reco-banda{background:#000;color:#fff}
-.reco-banda .etiqueta{color:var(--morado-osc)}
-h2.titulo.reco-t{color:var(--morado-osc)}
-.reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.reco-banda .texto{color:#bbb;line-height:1.8;font-size:17px;max-width:480px;margin:22px 0 32px}
-.chips{display:grid;gap:14px}
-.chip{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:24px 26px;border:1px solid #333;border-radius:16px;font-weight:700;font-size:20px}
-.chip span{color:var(--morado-osc);font-size:13px;letter-spacing:2px;margin-right:16px}
-.chip::before{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--morado);transform:scaleX(0);transform-origin:left;transition:transform .5s}
-.chip:hover{border-color:var(--morado);translate:8px 0}
-.chip:hover::before{transform:scaleX(1)}
 
 /* ========== RESEÑAS ========== */
 .resenas-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:stretch}
@@ -232,14 +213,12 @@ h2.titulo.reco-t{color:var(--morado-osc)}
 .pie-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .pie-links a{font-size:14px;color:#bbb;letter-spacing:1px;transition:color .25s}
 .pie-links a:hover{color:var(--naranja)}
-.pie-links a.r{color:var(--morado-osc);font-weight:700}
-.pie-links a.r:hover{color:var(--morado-osc);text-decoration:underline}
 .copy{margin-top:26px;font-size:12px;color:#777}
 
 /* ========== RESPONSIVE ========== */
 @media (max-width:900px){
   .seccion{padding:80px 0}
-  .hero .contenedor,.reco-grid,.comunidad-grid{grid-template-columns:1fr}
+  .hero .contenedor,.comunidad-grid{grid-template-columns:1fr}
   .hero-visual{max-width:340px;margin:20px auto 0}
   .resenas-grid{grid-template-columns:1fr}
   .centro{order:-1}
@@ -270,7 +249,6 @@ h2.titulo.reco-t{color:var(--morado-osc)}
 .nav .ext{display:inline-block;width:12px;height:12px;margin-left:3px;opacity:.65;vertical-align:-1px}
 .flechas button{display:grid;place-items:center;padding:0}
 .flechas button svg{width:20px;height:20px}
-.chip svg{width:22px;height:22px;flex:none}
 .tarjeta.todo svg{width:22px;height:22px;vertical-align:-4px;margin-left:6px}
 .menu-btn{display:none;width:44px;height:44px;flex:none;border:2px solid #000;border-radius:50%;background:#fff;cursor:pointer;position:relative;transition:background .25s}
 .menu-btn span{position:absolute;left:11px;right:11px;height:2px;background:#000;border-radius:2px;transition:transform .3s,opacity .2s,top .3s,background .25s}
@@ -294,7 +272,7 @@ h2.titulo.reco-t{color:var(--morado-osc)}
   .nav .huellas{display:none}
   .nav.abierto a{animation:linkIn .35s ease both}
   .nav.abierto a:nth-child(2){animation-delay:.05s}.nav.abierto a:nth-child(3){animation-delay:.1s}.nav.abierto a:nth-child(4){animation-delay:.15s}
-  .comunidad-grid,.reco-grid{gap:32px}
+  .comunidad-grid{gap:32px}
 }
 @media(max-width:600px){
   .riel{display:none}
@@ -305,13 +283,12 @@ h2.titulo.reco-t{color:var(--morado-osc)}
   .hero h1{font-size:clamp(32px,9.5vw,48px);letter-spacing:-1.5px}
   .hero .lead,.hero p.lead{font-size:16px;margin:20px 0 26px}
   h2.t,h2.titulo{letter-spacing:-1px}
-  .txt,.texto,.comunidad-grid .texto,.reco-banda .texto{font-size:16px}
+  .txt,.texto,.comunidad-grid .texto{font-size:16px}
   .btn{padding:13px 22px;font-size:14px}
   .acc .btn,.hero .botones .btn,.banner-pie .btn{flex:1 1 100%;justify-content:center}
   .cinta span,.marquee span{font-size:16px;padding:0 18px;letter-spacing:3px}
   .caja{padding:22px}
-  .chip{padding:18px 20px;font-size:17px}
-  .resena{padding:24px}
+.resena{padding:24px}
   .cab{margin-bottom:28px}
   .flechas button{width:42px;height:42px}
   .marco{max-width:340px}
@@ -546,11 +523,11 @@ const FALLO = "this.parentNode.classList.add('sinimg');this.remove()";
 
 /* ---------- Tarjetas de productos ---------- */
 document.getElementById('pista-prod').innerHTML = PRODUCTOS.map(function(x,k){
-  return '<a class="tarjeta rv" style="--d:' + (Math.min(k,5)*0.08) + 's" href="#" data-tienda="retro" target="_blank" rel="noopener">' +
+  return '<a class="tarjeta rv" style="--d:' + (Math.min(k,5)*0.08) + 's" href="tienda.html">' +
     '<div class="caja-img"><img src="' + x.i + '" alt="' + x.n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div>' +
     '<h3>' + x.n + '</h3><span class="precio">Q' + x.p.toFixed(2) + '</span></a>';
 }).join('') +
-  '<a class="tarjeta todo rv" href="#" data-tienda="retro" target="_blank" rel="noopener"><div class="caja-img">Ver toda la tienda <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a>';
+  '<a class="tarjeta todo rv" href="tienda.html"><div class="caja-img">Ver toda la tienda <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a>';
 
 /* ---------- Clientes (10 cuadros: img/cliente1.jpg ... cliente10.jpg) ---------- */
 let htmlCli = '';

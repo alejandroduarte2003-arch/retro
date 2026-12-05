@@ -28,8 +28,6 @@ a{color:inherit;text-decoration:none}
 .nav a{position:relative;font:700 16px Arial,sans-serif;padding:4px 0}
 .nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:3px;background:var(--n);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .nav a:hover::after,.nav a:focus-visible::after,.nav a.activo::after{transform:scaleX(1)}
-.nav a.reco{color:var(--m)}.nav a.reco::after{background:var(--m)}
-.nav .ext{font-size:11px;opacity:.6}
 .nav a.nav-comunidad::after{display:none}
 .huellas{position:absolute;left:0;right:0;bottom:-16px;height:16px;pointer-events:none}
 .huellas i{position:absolute;width:12px;height:12px;opacity:0;transform:rotate(90deg);background:var(--n);-webkit-mask:var(--pata) center/contain no-repeat;mask:var(--pata) center/contain no-repeat}
@@ -147,7 +145,6 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
 .nav .ext{display:inline-block;width:12px;height:12px;margin-left:3px;opacity:.65;vertical-align:-1px}
 .flechas button{display:grid;place-items:center;padding:0}
 .flechas button svg{width:20px;height:20px}
-.chip svg{width:22px;height:22px;flex:none}
 .tarjeta.todo svg{width:22px;height:22px;vertical-align:-4px;margin-left:6px}
 .menu-btn{display:none;width:44px;height:44px;flex:none;border:2px solid #000;border-radius:50%;background:#fff;cursor:pointer;position:relative;transition:background .25s}
 .menu-btn span{position:absolute;left:11px;right:11px;height:2px;background:#000;border-radius:2px;transition:transform .3s,opacity .2s,top .3s,background .25s}
@@ -171,7 +168,6 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
   .nav .huellas{display:none}
   .nav.abierto a{animation:linkIn .35s ease both}
   .nav.abierto a:nth-child(2){animation-delay:.05s}.nav.abierto a:nth-child(3){animation-delay:.1s}.nav.abierto a:nth-child(4){animation-delay:.15s}
-  .comunidad-grid,.reco-grid{gap:32px}
 }
 @media(max-width:600px){
   .riel{display:none}
@@ -182,13 +178,11 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
   .hero h1{font-size:clamp(32px,9.5vw,48px);letter-spacing:-1.5px}
   .hero .lead,.hero p.lead{font-size:16px;margin:20px 0 26px}
   h2.t,h2.titulo{letter-spacing:-1px}
-  .txt,.texto,.comunidad-grid .texto,.reco-banda .texto{font-size:16px}
-  .btn{padding:13px 22px;font-size:14px}
+.btn{padding:13px 22px;font-size:14px}
   .acc .btn,.hero .botones .btn,.banner-pie .btn{flex:1 1 100%;justify-content:center}
   .cinta span,.marquee span{font-size:16px;padding:0 18px;letter-spacing:3px}
   .caja{padding:22px}
-  .chip{padding:18px 20px;font-size:17px}
-  .resena{padding:24px}
+.resena{padding:24px}
   .cab{margin-bottom:28px}
   .flechas button{width:42px;height:42px}
   .marco{max-width:340px}
@@ -213,7 +207,7 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
       </h1>
       <p class="lead entra" style="--d:1s">En RETRO creemos en el crecimiento empresarial y espiritual, buscando ser parte de los momentos especiales de nuestros clientes y formar una comunidad en apoyo a los seres vivos que nos necesitan.</p>
       <div class="acc entra" style="--d:1.2s">
-        <a class="btn negro" href="#" data-tienda="retro" target="_blank" rel="noopener">Visitar tienda RETRO<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn negro" href="tienda.html">Visitar tienda R-TRO</a>
         <a class="btn borde" href="voluntariado.html">Conocer la comunidad</a>
       </div>
     </div>
@@ -269,13 +263,8 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
 </main>
 
 <script>
-/* =====================================================
-   RETRO · script compartido (nosotros.html y voluntariado.html)
-   Pega aquí los enlaces de tus tiendas en Recurrente
-===================================================== */
+/* RETRO · navegación compartida de la página Nosotros */
 (function(){
-const TIENDA_RETRO='https://PEGA-AQUI-EL-ENLACE-DE-TU-TIENDA-RETRO';
-const TIENDA_RECO='https://PEGA-AQUI-EL-ENLACE-DE-RECO-VARIEDADES';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const sinMov=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -294,8 +283,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
-<a href="#" data-tienda="retro" target="_blank" rel="noopener">Tienda RETRO <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a href="#" data-tienda="reco" class="reco" target="_blank" rel="noopener">Reco Variedades <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a href="tienda.html">Tienda</a>
 <a href="voluntariado.html" class="nav-comunidad${pag==='comunidad'?' activo':''}">Comunidad Retro<span class="huellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
 <a href="nosotros.html"${pag==='nosotros'?' class="activo"':''}>Nosotros</a>
 </nav></header>`);
@@ -303,15 +291,8 @@ document.body.insertAdjacentHTML('afterbegin',`
 document.body.insertAdjacentHTML('beforeend',`
 <section class="cierre-sol"><div class="destino" id="destino"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg></div>
 <p>RETRO</p>
-<div class="pie-links"><a href="index.html">Inicio</a><a href="#" data-tienda="retro" target="_blank" rel="noopener">Tienda RETRO</a><a href="#" data-tienda="reco" class="r" target="_blank" rel="noopener">Reco Variedades</a><a href="voluntariado.html">Comunidad Retro</a><a href="nosotros.html">Nosotros</a></div>
+<div class="pie-links"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a href="voluntariado.html">Comunidad Retro</a><a href="nosotros.html">Nosotros</a></div>
 <div class="copy">© RETRO</div></section>`);
-
-/* ---------- Enlaces a Recurrente ---------- */
-$$('[data-tienda]').forEach(a=>{a.href=a.dataset.tienda==='reco'?TIENDA_RECO:TIENDA_RETRO});
-document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-tienda]');
-  if(a&&a.getAttribute('href').includes('PEGA-AQUI')){e.preventDefault();alert('Falta pegar los enlaces de Recurrente en el código (TIENDA_RETRO / TIENDA_RECO).')}
-});
 
 /* ---------- Fondo difuminado para que cualquier imagen se vea bien ---------- */
 seguro('fondo',()=>{$$('.media img').forEach(img=>{
