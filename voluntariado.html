@@ -34,7 +34,6 @@ a{color:inherit;text-decoration:none}
 .nav a{position:relative;font:700 16px Arial,sans-serif;padding:4px 0}
 .nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:3px;background:var(--n);transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .nav a:hover::after,.nav a:focus-visible::after,.nav a.activo::after{transform:scaleX(1)}
-.nav a.reco{color:var(--m)}.nav a.reco::after{background:var(--m)}
 .nav .ext{display:inline-block;width:12px;height:12px;margin-left:3px;opacity:.65;vertical-align:-1px}
 .nav a.nav-comunidad::after{display:none}
 .huellas{position:absolute;left:0;right:0;bottom:-16px;height:16px;pointer-events:none}
@@ -313,10 +312,7 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
 </main>
 
 <script>
-/* RETRO · script compartido. Pega aquí los enlaces de tus tiendas en Recurrente */
 (function(){
-const TIENDA_RETRO='https://PEGA-AQUI-EL-ENLACE-DE-TU-TIENDA-RETRO';
-const TIENDA_RECO='https://PEGA-AQUI-EL-ENLACE-DE-RECO-VARIEDADES';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const sinMov=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -335,8 +331,6 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="logo-grupo"><a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a><a class="inicio-link" href="index.html" aria-label="Ir al inicio" title="Ir al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></a></div>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
-<a href="#" data-tienda="retro" target="_blank" rel="noopener">Tienda RETRO <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-<a href="#" data-tienda="reco" class="reco" target="_blank" rel="noopener">Reco Variedades <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a href="voluntariado.html" class="nav-comunidad${pag==='comunidad'?' activo':''}">Comunidad Retro<span class="huellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
 <a href="nosotros.html"${pag==='nosotros'?' class="activo"':''}>Nosotros</a>
 </nav></header>`);
@@ -344,14 +338,10 @@ document.body.insertAdjacentHTML('afterbegin',`
 document.body.insertAdjacentHTML('beforeend',`
 <section class="cierre-sol"><div class="destino" id="destino"><svg viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg></div>
 <p>RETRO</p>
-<div class="pie-links"><a href="index.html">Inicio</a><a href="#" data-tienda="retro" target="_blank" rel="noopener">Tienda RETRO</a><a href="#" data-tienda="reco" class="r" target="_blank" rel="noopener">Reco Variedades</a><a href="voluntariado.html">Comunidad Retro</a><a href="nosotros.html">Nosotros</a></div>
+ <div class="pie-links"><a href="index.html">Inicio</a><a href="voluntariado.html">Comunidad Retro</a><a href="nosotros.html">Nosotros</a></div>
 <div class="copy">© RETRO</div></section>`);
 
-/* Enlaces a Recurrente */
-$$('[data-tienda]').forEach(a=>{a.href=a.dataset.tienda==='reco'?TIENDA_RECO:TIENDA_RETRO});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-tienda]');
-  if(a&&a.getAttribute('href').includes('PEGA-AQUI')){e.preventDefault();alert('Falta pegar los enlaces de Recurrente en el código (TIENDA_RETRO / TIENDA_RECO).')}
 });
 
 /* Fondo difuminado para que cualquier imagen se vea bien */
