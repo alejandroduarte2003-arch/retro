@@ -95,6 +95,11 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
 .patitas i{position:absolute;bottom:-40px;left:var(--x);width:var(--s,22px);height:var(--s,22px);background:var(--n);opacity:0;-webkit-mask:var(--pata) center/contain no-repeat;mask:var(--pata) center/contain no-repeat;animation:sube-pata var(--t,14s) linear infinite;animation-delay:var(--dl,0s)}
 @keyframes sube-pata{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.25}90%{opacity:.25}100%{opacity:0;transform:translateY(-110vh) rotate(40deg)}}
 
+/* La imagen principal de Comunidad RETRO conserva su proporción natural */
+.hero .media{aspect-ratio:auto;height:auto;min-height:0;display:block;padding:12px}
+.hero .media img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;transform:none}
+.hero .media:hover img{transform:none}
+
 /* marco de imagen */
 .media{position:relative;aspect-ratio:4/3;width:100%;max-width:560px;margin:0 auto;border-radius:24px;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:var(--g);padding:12px}
 .media::before{content:"";position:absolute;inset:-24px;background:var(--fondo,none) center/cover no-repeat;filter:blur(22px) saturate(1.2);opacity:.55;z-index:-1}
