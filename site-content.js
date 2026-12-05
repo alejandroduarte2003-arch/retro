@@ -1,1 +1,32 @@
-(()=>{const run=async()=>{try{if(!window.supabase||!window.RTRO_SUPABASE_URL||!window.RTRO_SUPABASE_KEY)return;const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY);const {data,error}=await db.from("rtro_site_content").select("content_key,content_value");if(error||!data)return;const values=Object.fromEntries(data.map(x=>[x.content_key,x.content_value]));window.RTRO_SITE_CONTENT=values;document.querySelectorAll("[data-site-text]").forEach(el=>{const v=values[el.dataset.siteText];if(v!==undefined&&v!==null&&v!=="")el.textContent=v});document.querySelectorAll("[data-site-image]").forEach(el=>{const v=values[el.dataset.siteImage];if(v){el.onload=()=>{el.style.display="block";el.classList.add("site-image-loaded");el.closest(".banner")?.classList.remove("sinimg");if(el.closest(".resena"))el.closest(".resena").style.display="block"};el.onerror=()=>{el.style.display="none";el.closest(".banner")?.classList.add("sinimg");if(el.closest(".resena"))el.closest(".resena").style.display="none";console.warn("No se pudo cargar la imagen:",el.dataset.siteImage)};el.src=v;if(el.complete&&el.naturalWidth>0){el.style.display="block";el.classList.add("site-image-loaded");if(el.closest(".resena"))el.closest(".resena").style.display="block"}const parent=el.closest(".hero-visual,.symbol");if(parent)parent.classList.add("has-site-photo")}})}catch(e){console.warn("No se pudo cargar el contenido editable de R-TRO",e)}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run()})();
+(()=>{
+const CACHE_KEY="rtro_site_content_cache_v2";
+const apply=values=>{
+ if(!values||typeof values!=="object")return;
+ window.RTRO_SITE_CONTENT=values;
+ document.querySelectorAll("[data-site-text]").forEach(el=>{const v=values[el.dataset.siteText];if(v!==undefined&&v!==null&&v!==""&&el.textContent!==String(v))el.textContent=v});
+ document.querySelectorAll("[data-site-image]").forEach(el=>{
+  const url=values[el.dataset.siteImage];if(!url||el.dataset.appliedSiteImage===url)return;
+  el.dataset.appliedSiteImage=url;
+  el.onload=()=>{el.style.display="block";el.classList.add("site-image-loaded");el.closest(".banner")?.classList.remove("sinimg");if(el.closest(".resena"))el.closest(".resena").style.display="block"};
+  el.onerror=()=>{el.style.display="none";el.closest(".banner")?.classList.add("sinimg");if(el.closest(".resena"))el.closest(".resena").style.display="none";console.warn("No se pudo cargar la imagen:",el.dataset.siteImage)};
+  el.src=url;
+  if(el.complete&&el.naturalWidth>0){el.style.display="block";el.classList.add("site-image-loaded");if(el.closest(".resena"))el.closest(".resena").style.display="block"}
+  const parent=el.closest(".hero-visual,.symbol");if(parent)parent.classList.add("has-site-photo");
+ });
+};
+const run=async()=>{
+ let cached=null;
+ try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null")}catch{}
+ if(cached)apply(cached);
+ try{
+  if(!window.supabase||!window.RTRO_SUPABASE_URL||!window.RTRO_SUPABASE_KEY)return;
+  const db=window.supabase.createClient(RTRO_SUPABASE_URL,RTRO_SUPABASE_KEY);
+  const {data,error}=await db.from("rtro_site_content").select("content_key,content_value");
+  if(error||!data)return;
+  const values=Object.fromEntries(data.map(x=>[x.content_key,x.content_value]));
+  apply(values);
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify(values))}catch{}
+ }catch(e){console.warn("No se pudo actualizar el contenido editable de R-TRO",e)}
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run,{once:true});else run();
+})();

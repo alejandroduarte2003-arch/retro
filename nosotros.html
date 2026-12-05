@@ -215,7 +215,7 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
     <div class="marco rv zoom" data-par="-0.08">
       <div class="anillo"></div>
       <div class="media flota">
-        <img src="perrito.jpg" data-site-image="nosotros_hero_image" alt="Nuestro compromiso con los animales" onerror="this.style.display='none';this.parentNode.classList.add('sinimg')">
+        <img src="perrito.jpg" data-site-image="nosotros_hero_image" alt="Nuestro compromiso con los animales" onerror="this.style.display='none';this.parentNode.classList.add('sinimg')" decoding="async" loading="eager" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -281,7 +281,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="vuelo" id="vuelo" aria-hidden="true"><svg viewBox="0 0 1000 1000"><use href="#sol"></use></svg></div>
 <div class="riel" aria-hidden="true"><div class="riel-linea"><i id="progreso"></i></div><div class="sol3d" id="sol3d"><div class="escena" id="escena"></div></div></div>
 <header class="header" id="header">
-<a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png" data-site-image="nosotros_logo_image"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
+<a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png" data-site-image="nosotros_logo_image" decoding="async" loading="lazy"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
 <a href="index.html" data-site-text="about_nav_home"${pag==='inicio'?' class="activo"':''}>Inicio</a>

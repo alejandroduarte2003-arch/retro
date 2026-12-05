@@ -330,7 +330,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 
 <!-- ENCABEZADO: la R es la imagen, "ETRO" es texto -->
 <header class="header" id="header">
-  <a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
+  <a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png" decoding="async" loading="lazy"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
     <a href="index.html" class="activo">Inicio</a>
@@ -359,7 +359,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
     </div>
     <div class="hero-visual" data-parallax="-0.12" aria-hidden="true">
       <div class="anillo"></div>
-      <img class="site-hero-photo" data-site-image="home_hero_image" alt="Colección R-TRO"><svg viewBox="0 0 1000 1000">
+      <img class="site-hero-photo" data-site-image="home_hero_image" alt="Colección R-TRO" decoding="async" loading="eager" fetchpriority="high"><svg viewBox="0 0 1000 1000">
         <g clip-path="url(#recorte)" fill="currentColor">
           <rect class="franja" style="--i:0" x="0" y="0" width="1000" height="205"/>
           <rect class="franja" style="--i:1" x="0" y="275" width="1000" height="200"/>
@@ -394,7 +394,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 
     <!-- Imagen grande: cambia img/banner.jpg por tu imagen -->
     <div class="banner rv zoom">
-      <img data-site-image="home_products_image" alt="Colección RETRO" loading="eager">
+      <img data-site-image="home_products_image" alt="Colección RETRO" loading="eager" decoding="async">
       <svg class="ph" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg>
     </div>
     <div class="banner-pie rv">
@@ -437,8 +437,8 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
     <div class="resenas-grid">
       <div class="col">
         <!-- EDITA el texto y el nombre de cada reseña -->
-        <article class="resena imagen-lista rv izq"><img data-site-image="home_review_1" alt="Fotografía de reseña 1" loading="lazy"></article>
-        <article class="resena imagen-lista rv izq" style="--d:.15s"><img data-site-image="home_review_2" alt="Fotografía de reseña 2" loading="lazy"></article>
+        <article class="resena imagen-lista rv izq"><img data-site-image="home_review_1" alt="Fotografía de reseña 1" loading="lazy" decoding="async"></article>
+        <article class="resena imagen-lista rv izq" style="--d:.15s"><img data-site-image="home_review_2" alt="Fotografía de reseña 2" loading="lazy" decoding="async"></article>
       </div>
       <div class="centro rv zoom">
         <div>
@@ -447,8 +447,8 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
         </div>
       </div>
       <div class="col">
-        <article class="resena imagen-lista rv der"><img data-site-image="home_review_3" alt="Fotografía de reseña 3" loading="lazy"></article>
-        <article class="resena imagen-lista rv der" style="--d:.15s"><img data-site-image="home_review_4" alt="Fotografía de reseña 4" loading="lazy"></article>
+        <article class="resena imagen-lista rv der"><img data-site-image="home_review_3" alt="Fotografía de reseña 3" loading="lazy" decoding="async"></article>
+        <article class="resena imagen-lista rv der" style="--d:.15s"><img data-site-image="home_review_4" alt="Fotografía de reseña 4" loading="lazy" decoding="async"></article>
       </div>
     </div>
   </div>
@@ -459,7 +459,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
   <div class="contenedor comunidad-grid">
     <!-- Cambia logo3.jpeg por tu ilustración del perrito y el sol -->
     <div class="foto rv izq">
-      <img data-site-image="home_community_image" alt="Fotografía del propósito de R-TRO" onerror="this.style.display='none'">
+      <img data-site-image="home_community_image" alt="Fotografía del propósito de R-TRO" onerror="this.style.display='none'" decoding="async" loading="lazy">
       <svg class="ph" viewBox="0 0 1000 1000" aria-hidden="true"><use href="#sol"></use></svg>
     </div>
     <div class="rv der">
@@ -510,7 +510,7 @@ const FALLO = "this.parentNode.classList.add('sinimg');this.remove()";
 /* ---------- Tarjetas de productos ---------- */
 document.getElementById('pista-prod').innerHTML = PRODUCTOS.map(function(x,k){
   return '<a class="tarjeta rv" style="--d:' + (Math.min(k,5)*0.08) + 's" href="tienda.html">' +
-    '<div class="caja-img"><img src="' + x.i + '" alt="' + x.n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div>' +
+    '<div class="caja-img"><img src="' + x.i + '" alt="' + x.n + '" loading="lazy" onerror="' + FALLO + '" decoding="async">' + PH + '</div>' +
     '<h3>' + x.n + '</h3><span class="precio">Q' + x.p.toFixed(2) + '</span></a>';
 }).join('') +
   '<a class="tarjeta todo rv" href="tienda.html"><div class="caja-img">Ver toda la tienda <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a>';
@@ -519,7 +519,7 @@ document.getElementById('pista-prod').innerHTML = PRODUCTOS.map(function(x,k){
 let htmlCli = '';
 for(let n = 1; n <= 10; n++){
   htmlCli += '<div class="cliente rv" style="--d:' + (Math.min(n-1,5)*0.08) + 's"><div class="caja-img">' +
-    '<img src="img/cliente' + n + '.jpg" data-site-image="home_client_' + n + '" alt="Cliente ' + n + '" loading="lazy" onerror="' + FALLO + '">' + PH + '</div></div>';
+    '<img src="img/cliente' + n + '.jpg" data-site-image="home_client_' + n + '" alt="Cliente ' + n + '" loading="lazy" onerror="' + FALLO + '" decoding="async">' + PH + '</div></div>';
 }
 document.getElementById('pista-cli').innerHTML = htmlCli;
 function aplicarFotosClientes(values){if(!values)return;for(let n=1;n<=10;n++){const img=document.querySelector('[data-site-image="home_client_'+n+'"]');if(img&&values["home_client_"+n])img.src=values["home_client_"+n]}}

@@ -248,7 +248,7 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
     <div class="marco rv zoom" data-par="-0.08">
       <div class="anillo"></div>
       <!-- Prueba logo3.jpeg y, si no existe, otros nombres comunes. Si aún no se ve, escribe aquí el nombre real de tu imagen. -->
-      <div class="media flota"><img data-site-image="community_page_image" src="logo3.jpeg" data-alt="perrito.jpg,perrito.jpeg,perrito.png,img/perrito.jpg" alt="Voluntariado RETRO" onerror="var l=(this.dataset.alt||'').split(',').filter(Boolean);if(l.length){this.dataset.alt=l.slice(1).join(',');this.src=l[0]}else{this.parentNode.classList.add('sinimg');this.remove()}"></div>
+      <div class="media flota"><img data-site-image="community_page_image" src="logo3.jpeg" data-alt="perrito.jpg,perrito.jpeg,perrito.png,img/perrito.jpg" alt="Voluntariado RETRO" onerror="var l=(this.dataset.alt||'').split(',').filter(Boolean);if(l.length){this.dataset.alt=l.slice(1).join(',');this.src=l[0]}else{this.parentNode.classList.add('sinimg');this.remove()}" decoding="async" loading="eager" fetchpriority="high"></div>
     </div>
   </div>
 </section>
@@ -305,7 +305,7 @@ h2.t{font-size:clamp(32px,4.6vw,56px);letter-spacing:-1.5px;margin-bottom:18px}
       </div>
     </div>
     <div class="marco rv der">
-      <div class="media cuadro flota"><img data-site-image="community_qr_image" src="QR.jpeg" alt="Código QR del grupo de WhatsApp" onerror="this.parentNode.classList.add('sinimg');this.remove()"></div>
+      <div class="media cuadro flota"><img data-site-image="community_qr_image" src="QR.jpeg" alt="Código QR del grupo de WhatsApp" onerror="this.parentNode.classList.add('sinimg');this.remove()" decoding="async" loading="lazy"></div>
       <p style="text-align:center;margin-top:16px;font-weight:700">Escanea el QR para entrar al grupo</p>
     </div>
   </div>
@@ -329,7 +329,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="vuelo" id="vuelo" aria-hidden="true"><svg viewBox="0 0 1000 1000"><use href="#sol"></use></svg></div>
 <div class="riel" aria-hidden="true"><div class="riel-linea"><i id="progreso"></i></div><div class="sol3d" id="sol3d"><div class="escena" id="escena"></div></div></div>
 <header class="header" id="header">
-<div class="logo-grupo"><a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a><a class="inicio-link" href="index.html" aria-label="Ir al inicio" title="Ir al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></a></div>
+<div class="logo-grupo"><a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png" decoding="async" loading="lazy"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a><a class="inicio-link" href="index.html" aria-label="Ir al inicio" title="Ir al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></a></div>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
 <a href="index.html"${pag==='inicio'?' class="activo"':''}>Inicio</a>
