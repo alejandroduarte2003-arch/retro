@@ -4,6 +4,18 @@ const apply=values=>{
  if(!values||typeof values!=="object")return;
  window.RTRO_SITE_CONTENT=values;
  document.querySelectorAll("[data-site-text]").forEach(el=>{const v=values[el.dataset.siteText];if(v!==undefined&&v!==null&&v!==""&&el.textContent!==String(v))el.textContent=v});
+ document.querySelectorAll("[data-site-whatsapp]").forEach(el=>{
+  const link=String(values.contact_whatsapp_link||"").trim();
+  const phone=String(values.contact_whatsapp_phone||"").replace(/\D/g,"");
+  let target="";
+  if(link)target=/^https?:\/\//i.test(link)?link:"https://"+link;
+  else if(phone.length>=8)target="https://wa.me/"+phone;
+  if(target){el.href=target;el.hidden=false}else{el.hidden=true;el.removeAttribute("href")}
+ });
+ document.querySelectorAll("[data-site-email]").forEach(el=>{
+  const email=String(values.contact_email||"").trim();
+  if(email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.href="mailto:"+email;el.hidden=false}else{el.hidden=true;el.removeAttribute("href")}
+ });
  document.querySelectorAll("[data-site-image]").forEach(el=>{
   const url=values[el.dataset.siteImage];if(!url||el.dataset.appliedSiteImage===url)return;
   el.dataset.appliedSiteImage=url;
