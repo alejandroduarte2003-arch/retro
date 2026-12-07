@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .header.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.08)}
 .header a{color:#000;text-decoration:none}
 /* Logo: la R es una imagen y "ETRO" es texto; el sol de la R es el que cae */
-.brand{display:flex;align-items:flex-end;font:700 38px/1 Arial,Helvetica,sans-serif;letter-spacing:1px;--H:30px}
+.brand{display:flex;align-items:flex-end;font:700 38px/1 Arial,Helvetica,sans-serif;letter-spacing:1px;--H:30px}.brand{flex-direction:column;align-items:flex-start;gap:5px}.brand-name{display:flex;align-items:flex-end;font:inherit;letter-spacing:inherit}.brand-credit{display:block;font:600 9px/1.2 Arial,Helvetica,sans-serif;letter-spacing:1.25px;color:#777;text-transform:uppercase;margin-left:1px}
 .logo-r{position:relative;display:block;height:var(--H);aspect-ratio:439/479;margin-right:3px}
 .logo-r img{display:block;width:100%;height:100%}
 .brand-t{display:block;margin-bottom:-.1535em}
@@ -330,7 +330,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
 
 <!-- ENCABEZADO: la R es la imagen, "ETRO" es texto -->
 <header class="header" id="header">
-  <a class="brand" href="index.html" aria-label="RETRO"><span class="logo-r"><img alt="" src="logo-r.png" decoding="async" loading="lazy"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></a>
+  <a class="brand" href="index.html" aria-label="RETRO"><span class="brand-name"><span class="logo-r"><img alt="" src="logo-r.png" decoding="async" loading="lazy"><span class="slot" id="slot"></span></span><span class="brand-t">ETRO</span></span><span class="brand-credit">Una página web de INCOROVA</span></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav class="nav" id="nav" aria-label="Principal">
     <a href="index.html" class="activo">Inicio</a>
