@@ -296,6 +296,32 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
   .cierre-sol{padding:60px 20px 40px}
 }
  .hero-visual .site-hero-photo{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:24px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.16)}.hero-visual.has-site-photo svg{opacity:0}.hero-visual.has-site-photo .site-hero-photo{display:block}
+
+/* CONTACTO Y AJUSTES RESPONSIVE */
+.contacto{padding-top:76px;padding-bottom:88px;background:#f7f7f5}
+.contacto-panel{max-width:850px;margin:0 auto;text-align:center;padding:clamp(28px,5vw,58px);background:#fff;border:1px solid #e9e9e6;border-radius:22px}
+.contacto-panel .titulo{margin-bottom:18px}
+.contacto-intro{max-width:620px;margin:0 auto;color:#555;font-size:17px;line-height:1.75}
+.contacto-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.contacto-btn{min-width:210px;justify-content:center}
+.contacto-btn svg{width:19px;height:19px;flex:none}
+.contacto-note{margin-top:22px;color:#888;font-size:12px;letter-spacing:.3px}
+.pie-links{max-width:620px;margin:34px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 12px;align-items:center}
+.pie-links a{display:block;text-align:center;padding:12px 8px;border-bottom:1px solid #333;font-size:12px;line-height:1.4;letter-spacing:.5px}
+.cierre-sol .copy{margin-top:28px}
+@media(max-width:900px){.hero{min-height:auto}.hero .contenedor{grid-template-columns:1fr;gap:28px}.hero-visual{width:min(78vw,360px);margin:12px auto 0}.banner img{max-height:none}.comunidad-grid{grid-template-columns:1fr;gap:30px}.resenas-grid{grid-template-columns:1fr 1fr;gap:18px}.centro{grid-column:1/-1;order:-1}}
+@media(max-width:600px){
+.contenedor{padding-left:18px;padding-right:18px}.seccion{padding:58px 0}.hero{padding:38px 0 52px}
+.hero h1{font-size:clamp(38px,11vw,54px);letter-spacing:-1.8px}.hero .lead{font-size:15px;line-height:1.65}
+.hero-visual{width:min(76vw,300px)}.banner{margin-bottom:16px}.banner img{width:100%;height:auto;max-height:none;object-fit:contain;border-radius:12px}
+.banner-pie{align-items:stretch;gap:14px;margin-bottom:42px}.banner-pie>div{width:100%}.banner-pie strong{font-size:18px}.banner-pie p{font-size:14px;line-height:1.6}
+.resenas-grid{grid-template-columns:1fr;gap:18px}.centro{grid-column:auto;padding:14px}.centro svg{width:66px;height:66px}.resena img{width:100%;height:auto;object-fit:contain}
+.foto{aspect-ratio:4/3}.comunidad-grid .texto{font-size:15px;line-height:1.7}
+.contacto{padding:52px 0}.contacto-panel{padding:28px 20px;border-radius:16px}.contacto-intro{font-size:15px;line-height:1.7}
+.contacto-actions{gap:10px;margin-top:24px}.contacto-btn{width:100%;min-width:0}
+.pie-links{grid-template-columns:1fr 1fr;max-width:360px;gap:0 14px;margin-top:26px}.pie-links a{padding:13px 5px;font-size:12px}
+.cierre-sol{padding:48px 18px 34px}.cierre-sol .destino{width:110px;height:110px}.cierre-sol p{font-size:18px;margin-top:32px}.copy{font-size:11px}
+}
 </style>
   <link rel="stylesheet" href="retro-design.css">
 <link rel="stylesheet" href="retro-theme.css">
@@ -337,6 +363,7 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
     <a href="tienda.html">Tienda</a>
     <a href="voluntariado.html" class="nav-comunidad">Comunidad RETRO<span class="huellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
     <a href="nosotros.html">Nosotros</a>
+    <a href="#contacto">Contáctanos</a>
   </nav>
 </header>
 
@@ -485,13 +512,35 @@ h2.titulo em{font-style:normal;color:var(--naranja)}
   </div>
 </section>
 
+<!-- CONTACTO -->
+<section class="seccion contacto" id="contacto">
+  <div class="contenedor">
+    <div class="contacto-panel rv zoom">
+      <span class="etiqueta">ESTAMOS PARA AYUDARTE</span>
+      <h2 class="titulo">¿Hablamos?</h2>
+      <p class="contacto-intro" data-site-text="contact_intro">Si tienes alguna duda sobre nuestros productos, necesitas ayuda con un pedido o quieres hacer una consulta, escríbenos. Será un gusto atenderte.</p>
+      <div class="contacto-actions">
+        <a class="btn negro contacto-btn whatsapp" data-site-whatsapp href="#" hidden target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.3-4.6A8.6 8.6 0 1 1 20.5 11.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.2 1.5 2.1 2 .2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.5-2-1.1-1-1.9-2.2-2.1-3.2-.2-.8 0-1.5.3-2.1Z" fill="currentColor"/></svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="btn borde contacto-btn email" data-site-email href="#" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          Enviar correo
+        </a>
+      </div>
+      <p class="contacto-note">Atención para consultas y pedidos R-TRO.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ATERRIZAJE DEL SOL + PIE -->
 <section class="cierre-sol">
   <div class="destino" id="destino">
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#sol"></use></svg>
   </div>
   <p>RETRO</p>
-  <div class="pie-links"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a href="voluntariado.html">Comunidad RETRO</a><a href="nosotros.html">Nosotros</a></div>
+  <div class="pie-links"><a href="index.html">Inicio</a><a href="tienda.html">Tienda</a><a href="voluntariado.html">Comunidad RETRO</a><a href="nosotros.html">Nosotros</a><a href="#contacto">Contáctanos</a></div>
   <div class="copy">© RETRO</div>
 </section>
 
