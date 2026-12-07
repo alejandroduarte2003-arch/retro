@@ -16,6 +16,12 @@ const apply=values=>{
   const email=String(values.contact_email||"").trim();
   if(email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.href="mailto:"+email;el.hidden=false}else{el.hidden=true;el.removeAttribute("href")}
  });
+ document.querySelectorAll("[data-site-instagram]").forEach(el=>{
+  const raw=String(values.contact_instagram_link||"").trim();
+  let target="";
+  try{const url=new URL(raw);if(url.protocol==="https:"&&/(^|\.)instagram\.com$/i.test(url.hostname))target=url.href}catch{}
+  if(target){el.href=target;el.hidden=false}else{el.hidden=true;el.removeAttribute("href")}
+ });
  document.querySelectorAll("[data-site-image]").forEach(el=>{
   const url=values[el.dataset.siteImage];if(!url||el.dataset.appliedSiteImage===url)return;
   el.dataset.appliedSiteImage=url;
